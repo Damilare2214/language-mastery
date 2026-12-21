@@ -1,0 +1,59 @@
+/* Hanji theme: loads after styles.css and restyles tokens and surfaces only.
+   Hanji paper, ink, one deep blue (청) and the red of the seal. No boxes, pills or shadows on lesson content. */
+:root{--hanji:#f3eee3;--ink:#1b1713;--muted:#5e554b;--line:rgba(27,23,19,.15);--blue:#1f3f73;--red:#b02e22;
+  --bg-main:var(--hanji);--bg-card:transparent;--border:var(--line);--primary:var(--blue);--primary-hover:#142c52}
+body{background:var(--hanji);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3,h4,.lesson-title{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",Georgia,serif!important;letter-spacing:-.01em;color:var(--ink)!important}
+.hangul-text,.char-glyph,.fc-hangul{font-family:"Noto Serif KR",serif!important}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+.navbar{background:var(--hanji)!important;border:0!important;box-shadow:none!important}
+.logo{font-family:"Noto Serif KR",serif;font-weight:700;font-size:1.2rem;color:var(--ink)}
+.nav-link{color:var(--muted)!important}.nav-link:hover{color:var(--ink)!important}
+
+#portal{background:none!important;border:0!important;padding:1.5rem 0 3rem!important}
+.portal-sidebar,.portal-content-area{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.portal-nav-group{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:1.4rem 0 .3rem;padding:0 .5rem;list-style:none}
+.portal-nav-group:first-child{margin-top:.4rem}
+.portal-nav-item{border-radius:0!important;background:none!important;color:var(--muted)!important;font-weight:500}
+.portal-nav-item:hover{color:var(--ink)!important}
+.portal-nav-item.active{color:var(--ink)!important;font-weight:700;box-shadow:inset 3px 0 0 var(--red)!important}
+.progress-bar-bg{height:4px!important;border-radius:0!important;background:var(--line)!important}
+.progress-bar-fill{border-radius:0!important;background:var(--blue)!important}
+
+/* Lesson content: flatten the boxes the renderers draw inline */
+.portal-content-area [style*="background"]{background:transparent!important}
+.portal-content-area [style*="border:"],.portal-content-area [style*="border: "]{border:0!important}
+.portal-content-area [style*="border-radius"]{border-radius:0!important}
+.portal-content-area [style*="box-shadow"]{box-shadow:none!important}
+.portal-content-area [style*="color: #1e3a8a"],.portal-content-area [style*="color:#1e3a8a"]{color:var(--blue)!important}
+.portal-content-area [style*="color: #dc2626"]{color:var(--red)!important}
+.badge{background:none!important;color:var(--muted)!important;border:0!important;padding:0!important;border-radius:0!important;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.char-card{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.char-card:hover .char-glyph{color:var(--red)}
+.audio-btn,.btn-outline{background:none!important;border:0!important;color:var(--blue)!important;text-decoration:underline;text-underline-offset:3px;font-weight:600;box-shadow:none!important;padding:.2rem .3rem!important;min-height:0!important}
+.audio-btn:hover,.btn-outline:hover{color:var(--red)!important}
+.btn{border-radius:2px!important;box-shadow:none!important}
+.btn-primary{background:var(--red)!important;border:0!important;color:#fff8ee!important}
+.btn-primary:hover{filter:brightness(1.1)}
+.flashcard-box{background:#f8f4ea!important;border:0!important;border-radius:0!important;box-shadow:0 24px 40px -28px rgba(60,30,10,.45)!important}
+.canvas-container{border:0!important;border-radius:0!important;box-shadow:0 24px 40px -28px rgba(60,30,10,.45)!important}
+.quiz-explain{display:block;margin-top:.4rem;padding-left:12px}
+.quiz-explain.ok{border-left:3px solid var(--blue)}.quiz-explain.no{border-left:3px solid var(--red)}
+.quiz-result h3{font-size:1.4rem}
+.lesson-lede{color:var(--muted);max-width:38rem;margin:.6rem 0 1.2rem}
+.cert-reqs{margin:0 0 1.4rem 1.1rem}
+.field{display:block;max-width:26rem;margin-bottom:1rem}
+.field span{display:block;font-size:.85rem;color:var(--muted)}
+.field input{width:100%;font:inherit;font-size:1.05rem;background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 0}
+.field input:focus{outline:0;border-bottom:2px solid var(--red)}
+
+.korea{max-width:1100px;margin:0 auto;padding:3rem 1.5rem 4rem}
+.korea h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:1.2rem}
+.korea p{max-width:44rem;margin-bottom:.9rem;line-height:1.65}
+.korea .muted{color:var(--muted);font-size:.92rem}
+.footer{background:none!important;color:var(--muted)!important;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:1.6rem 1.5rem 2.4rem!important;max-width:1100px;margin:0 auto;font-size:.9rem}
+.footer-links{display:flex;gap:22px}.footer a{color:var(--muted);text-decoration:none}.footer a:hover{color:var(--ink)}
+.modal-card{border-radius:0!important;background:var(--hanji)!important;box-shadow:0 30px 60px -30px rgba(0,0,0,.4)!important}
+.modal-card p{margin-top:.7rem;line-height:1.6}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

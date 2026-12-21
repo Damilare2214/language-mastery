@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classroom · Korean Mastery</title>
+  <meta name="description" content="Free Korean lessons for Nigerian learners: Hangul with audio, survival Korean, EPS-TOPIK vocabulary, flashcards, Hangul writing and dialogue practice.">
+  <meta name="theme-color" content="#f3eee3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&family=Nanum+Brush+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">Korean Mastery</a>
+      <a href="../#korean" style="margin-left:auto;margin-right:24px;padding:12px 0;font-size:.92rem;color:var(--muted,#5e554b);text-decoration:none">Languages</a>
+      <ul class="nav-links">
+        <li><a href="#portal" class="nav-link">Lessons</a></li>
+        <li><a href="#korea" class="nav-link">Work and study in Korea</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="portal">
+    <div class="portal-container">
+      <aside class="portal-sidebar">
+        <div class="progress-widget">
+          <div class="progress-label">
+            <span>Your progress</span>
+            <span id="progressPercentageLabel">0%</span>
+          </div>
+          <div class="progress-bar-bg"><div id="progressBarFill" class="progress-bar-fill"></div></div>
+        </div>
+
+        <ul class="portal-nav-list">
+          <li class="portal-nav-group">Foundation</li>
+          <li class="portal-nav-item active" data-tab="tier1_hangul"><span>1. The Hangul alphabet</span></li>
+          <li class="portal-nav-item" data-tab="tier1_words"><span>2. 25 core words</span></li>
+          <li class="portal-nav-item" data-tab="tier1_quiz"><span>3. Hangul quiz</span></li>
+          <li class="portal-nav-group">Survival Korean</li>
+          <li class="portal-nav-item" data-tab="tier2_numbers"><span>4. The two number systems</span></li>
+          <li class="portal-nav-item" data-tab="tier2_daily"><span>5. Food and transport</span></li>
+          <li class="portal-nav-item" data-tab="tier2_quiz"><span>6. Survival quiz</span></li>
+          <li class="portal-nav-group">Fluency tools</li>
+          <li class="portal-nav-item" data-tab="tier3_epstopik"><span>7. EPS-TOPIK vocabulary</span></li>
+          <li class="portal-nav-item" data-tab="tier3_srs"><span>8. Flashcards</span></li>
+          <li class="portal-nav-item" data-tab="tier3_writing"><span>9. Hangul writing</span></li>
+          <li class="portal-nav-item" data-tab="tier3_dialogue"><span>10. Dialogue practice</span></li>
+          <li class="portal-nav-item" data-tab="tier3_certificate"><span>11. Certificate</span></li>
+        </ul>
+      </aside>
+
+      <main class="portal-content-area" id="portalContentArea"></main>
+    </div>
+  </section>
+
+  <section id="korea" class="korea">
+    <h2>Why Nigerians learn Korean</h2>
+    <p><b>EPS work visas.</b> Korea's Employment Permit System places foreign workers in manufacturing, farming and construction. Passing the EPS-TOPIK exam is required to get on the list, and the legal minimum wage is around ₩2.06 million a month.</p>
+    <p><b>The Global Korea Scholarship.</b> Fully funded degrees, applied for through the Korean Cultural Centre Nigeria in Abuja. Korean ability strengthens an application.</p>
+    <p><b>Korean companies in Nigeria.</b> Daewoo, Samsung and LG all work here, and staff who speak some Korean stand out.</p>
+    <p><b>K-dramas and K-pop.</b> Follow the honorifics (oppa, unnie, sunbae) and the jokes without waiting for subtitles.</p>
+    <p class="muted">EPS-TOPIK is run by HRD Korea and the scholarship by NIIED. This course prepares you; their exams and applications go through official channels.</p>
+  </section>
+
+  <footer class="footer">
+    <span>© 2026 Korean Mastery Nigeria. Free for everyone.</span>
+    <span class="footer-links"><a href="index.html">Home</a><a href="#" onclick="openModal('termsModal');return false">Terms</a><a href="#" onclick="openModal('privacyModal');return false">Privacy</a></span>
+  </footer>
+
+  <div id="termsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('termsModal')" aria-label="Close">✕</button>
+      <h3 id="termsTitle">Terms of use</h3>
+      <p><b>Free.</b> Every lesson, quiz and tool is free. We take no payments.</p>
+      <p><b>No account.</b> You don't need one. Your progress is saved in your own browser, so clearing your browser data or switching devices starts you again.</p>
+      <p><b>Personal use.</b> The lessons are for your own learning. Please don't resell or republish them.</p>
+      <p><b>The certificate.</b> It is made on your device and records that you finished this course. It is not an EPS-TOPIK or TOPIK result and has no verification code. Official programmes (EPS-TOPIK by HRD Korea, GKS by NIIED) need their own exams and applications.</p>
+    </div>
+  </div>
+
+  <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('privacyModal')" aria-label="Close">✕</button>
+      <h3 id="privacyTitle">Privacy</h3>
+      <p><b>We collect nothing about you.</b> There are no accounts. Your progress and the name you type on your certificate stay in your own browser.</p>
+      <p><b>No payments, no trackers.</b> We don't take card details and don't use advertising trackers. Fonts load from Google Fonts, which sees your IP address.</p>
+      <p><b>Older accounts.</b> If you created an account before accounts were removed, contact us and we will delete it.</p>
+    </div>
+  </div>
+
+  <script src="data.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+</body>
+</html>

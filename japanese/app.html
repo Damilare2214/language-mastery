@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nihongo Naija · Learn Japanese the Nigerian way</title>
+<meta name="description" content="Learn Japanese from Nigeria. Free hiragana, katakana and pitch-accent lessons, then survival Japanese and full fluency tools. Everything is free.">
+<meta property="og:title" content="Nihongo Naija · Learn Japanese the Nigerian way">
+<meta property="og:description" content="You already have the sounds. Start free: hiragana, katakana and pitch accent.">
+<meta name="theme-color" content="#f1e7cf">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"NN Japanese";src:url("fonts/nn-jp.woff2") format("woff2");font-display:swap;}
+:root{--red:#bc002d;--red2:#8f0022;--green:#008751;--ink:#1c1917;--mute:#6b6460;--line:#e8e2dc;--bg:#faf7f3;--card:#fff;--gold:#b8860b;
+--jp:"NN Japanese","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP","Noto Sans JP",Meiryo,sans-serif;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,var(--jp);color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+.jp{font-family:var(--jp)}
+a{color:var(--red)}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:19px}
+.logo .dot{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--jp);font-size:16px}
+nav.main{margin-left:auto;display:flex;gap:6px;align-items:center}
+nav.main a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:10px;font-weight:600;font-size:15px}
+nav.main a:hover,nav.main a.on{background:#f4eee8}
+nav.main a.cta{background:var(--red);color:#fff}
+main{min-height:70vh;padding:26px 0 60px}
+h1{font-size:34px;line-height:1.2;margin:.2em 0 .4em}
+h2{font-size:25px;margin:1.4em 0 .5em}
+h3{font-size:19px;margin:1.2em 0 .4em}
+.muted{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:var(--red);color:#fff;font:inherit;font-weight:700;padding:12px 20px;border-radius:12px;cursor:pointer;text-decoration:none;min-height:46px}
+.btn:hover{background:var(--red2)}
+.btn.green{background:var(--green)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{background:#f4eee8}
+.btn.small{padding:7px 12px;min-height:36px;font-size:15px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.hero{background:linear-gradient(135deg,#fff 0%,#fff4f0 100%);border:1px solid var(--line);border-radius:22px;padding:34px 26px;position:relative;overflow:hidden}
+.hero .sun{position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:var(--red);opacity:.08}
+.hero h1{font-size:40px}
+.hero .big-jp{font-family:var(--jp);font-size:22px;color:var(--red);font-weight:700}
+.pill{display:inline-block;background:#fdecef;color:var(--red);font-weight:700;border-radius:99px;padding:3px 12px;font-size:14px}
+.pill.green{background:#e3f4ec;color:var(--green)}
+.pill.gold{background:#fbf2dc;color:#8a6408}
+.tier-card{display:flex;flex-direction:column}
+.tier-card .price{font-size:34px;font-weight:800;margin:6px 0}
+.tier-card ul{padding-left:20px;margin:8px 0 16px;flex:1}
+.tier-card.best{border:2px solid var(--red)}
+.progress{height:12px;background:#efe8e1;border-radius:99px;overflow:hidden}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--green),#12a86a);border-radius:99px;transition:width .5s}
+.lesson-list{display:grid;gap:10px}
+.li{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;text-decoration:none;color:var(--ink)}
+.li:hover{border-color:#d5c9bf}
+.li .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#f6efe9;font-family:var(--jp);font-weight:700;flex:none}
+.li .ic.done{background:#e3f4ec;color:var(--green)}
+.li .ic.lock{background:#f1efed;color:#9b938d}
+.li .t{font-weight:700}
+.li .s{font-size:14px;color:var(--mute)}
+.li .end{margin-left:auto;font-size:14px;color:var(--mute);white-space:nowrap}
+table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);font-size:16px}
+table.t th,table.t td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{background:#f7f1eb;font-size:14px;text-transform:uppercase;letter-spacing:.03em;color:#57504b}
+.tablewrap{overflow-x:auto}
+.tip{background:#fff8e6;border-left:4px solid #e0a800;border-radius:10px;padding:12px 14px;margin:14px 0}
+.vocab td.w{font-family:var(--jp);font-size:20px;white-space:nowrap}
+.vocab td.k{font-family:var(--jp);color:var(--mute);white-space:nowrap}
+.ex{list-style:none;padding:0;margin:10px 0}
+.ex li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.ex .j{font-family:var(--jp);font-size:20px}
+.ex .r{color:var(--mute);font-size:15px;font-style:italic}
+.say{border:0;background:#f4eee8;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:15px;vertical-align:middle;flex:none}
+.say:hover{background:#eadfd5}
+.kana-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:520px;margin:14px 0}
+.kana-grid.c3{grid-template-columns:repeat(3,1fr);max-width:330px}
+.kana{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 2px;text-align:center;cursor:pointer;user-select:none}
+.kana:hover{border-color:var(--red)}
+.kana .c{font-family:var(--jp);font-size:30px;line-height:1.2}
+.kana .rr{font-size:13px;color:var(--mute)}
+.kana.empty{visibility:hidden}
+.pitch-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:12px 0}
+.pitch-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.pitch-card .k{font-family:var(--jp);font-size:22px;font-weight:700}
+.kanji-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.kj{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.kj .c{font-family:var(--jp);font-size:44px;line-height:1;float:left;margin-right:10px}
+.kj .m{font-weight:700}
+.kj .rd{font-family:var(--jp);font-size:14px;color:var(--mute)}
+.kj .e{font-family:var(--jp);font-size:14px;clear:both;padding-top:6px}
+.quiz-q{font-size:21px;font-weight:700;margin:6px 0 10px}
+.quiz-jp{font-family:var(--jp);font-size:54px;text-align:center;margin:10px 0;line-height:1.3}
+.quiz-jp.long{font-size:20px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;font:inherit;cursor:pointer;font-family:system-ui,-apple-system,"Segoe UI",Roboto,var(--jp);font-size:18px}
+.opt:hover{border-color:#cdbfb3}
+.opt.correct{background:#e3f4ec;border-color:var(--green)}
+.opt.wrong{background:#fdecef;border-color:var(--red)}
+.opt[disabled]{cursor:default}
+.feedback{margin-top:12px;padding:12px;border-radius:12px}
+.feedback.ok{background:#e3f4ec}.feedback.no{background:#fdecef}
+.score{font-size:54px;font-weight:800;text-align:center}
+.flash{background:#fff;border:1px solid var(--line);border-radius:20px;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.flash .front{font-family:var(--jp);font-size:52px;line-height:1.25}
+.flash .back{margin-top:14px}
+.flash .back .rd{font-family:var(--jp);font-size:22px}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.grade button{padding:12px 4px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer;color:#fff}
+.g0{background:#b91c1c}.g1{background:#b45309}.g2{background:#15803d}.g3{background:#1d4ed8}
+.write-wrap{position:relative;width:300px;height:300px;max-width:100%;border:2px solid var(--line);border-radius:16px;background:#fff;touch-action:none}
+.write-wrap svg,.write-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.write-wrap .guide-lines{stroke:#efe6de;stroke-dasharray:3 3}
+.char-pick{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.char-pick button{font-family:var(--jp);font-size:20px;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.char-pick button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.char-pick button.done{border-color:var(--green)}
+.chat{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.bubble{max-width:85%;padding:11px 14px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.bubble.me{align-self:flex-end;background:#e3f4ec;border-color:#bfe3d0}
+.bubble .who{font-size:13px;color:var(--mute);font-weight:700}
+.bubble .j{font-family:var(--jp);font-size:19px}
+.bubble .r{font-size:14px;color:var(--mute);font-style:italic}
+.bubble .en{font-size:15px}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.form{max-width:420px}
+.form label{display:block;font-weight:700;margin:12px 0 4px}
+.form input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.form input:focus{outline:2px solid #f3b6c3;border-color:var(--red)}
+.err{color:#b91c1c;font-weight:600;margin-top:10px}
+.ok-msg{color:var(--green);font-weight:600;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1c1917;color:#fff;padding:12px 18px;border-radius:12px;z-index:99;max-width:90vw;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.waking{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#fff8e6;border:1px solid #f0d58a;padding:10px 16px;border-radius:12px;z-index:98;font-size:15px}
+.check{list-style:none;padding:0}
+.check li{padding:6px 0}
+.namebox{font-family:var(--jp);font-size:46px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;min-height:96px;word-break:break-all}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);font-size:14px;background:#fff}
+footer a{color:var(--mute)}
+.legal h2{font-size:21px}
+.spinner{width:34px;height:34px;border:4px solid #eadfd5;border-top-color:var(--red);border-radius:50%;animation:spin 1s linear infinite;margin:40px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:640px){
+ body{font-size:16px}
+ h1,.hero h1{font-size:29px}
+ nav.main a{padding:7px 8px;font-size:14px}
+ nav.main a.hide-m{display:none}
+ .logo span.name{display:none}
+ .kana .c{font-size:26px}
+ .quiz-jp{font-size:46px}
+}
+@media print{header.top,footer,.noprint{display:none!important}body{background:#fff}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Yuji+Syuku&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>.langs{color:var(--mute);text-decoration:none;font-weight:500;padding:7px 8px;font-size:15px}.langs:hover{color:var(--ink)}</style>
+
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="logo" href="index.html">Nihongo Naija</a>
+ <a class="langs" href="../#japanese">Languages</a><nav class="main" id="nav"></nav>
+</div></header>
+<main><div class="wrap" id="app"><div class="spinner"></div></div></main>
+<footer><div class="wrap">
+ <div class="row" style="justify-content:space-between">
+  <div><b style="color:var(--ink)">Nihongo Naija</b> · Japanese for Nigerians · <span class="jp">がんばって!</span></div>
+  <div class="row"><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a><span id="foot-email"></span></div>
+ </div>
+ <p style="margin-top:12px">Stroke-order diagrams are based on KanjiVG by Ulrich Apel, shared under the Creative Commons Attribution-Share Alike 3.0 licence.</p>
+</div></footer>
+
+<script>
+"use strict";
+const FREE = {"tier":0,"lessons":[{"id":"f1","title":"How Japanese works","jp":"にほんご って?","summary":"Three scripts, five vowels, and why Nigerians start with an advantage.","sections":[{"t":"h","text":"Three scripts, one sentence"},{"t":"p","html":"Japanese mixes three writing systems, often in the same sentence:"},{"t":"table","head":["Script","Used for","Example"],"rows":[["ひらがな hiragana","native words and grammar endings","です, ます, を"],["カタカナ katakana","foreign words, names, brands","ナイジェリア (Nigeria), アニメ (anime)"],["漢字 kanji","meaning: nouns, verb roots","人 (person), 日本 (Japan)"]]},{"t":"ex","items":[["わたし は ナイジェリア人 です。","watashi wa Naijeriajin desu.","I am Nigerian. (hiragana + katakana + kanji)"]]},{"t":"p","html":"You'll start with <b>hiragana</b> and <b>katakana</b>, called \"kana\". Each has 46 basic characters and each character is one sound. Most learners can read both within a few weeks."},{"t":"h","text":"Five vowels: you already know them"},{"t":"p","html":"Japanese has just five short, pure vowels, very close to the vowels in Yoruba, Igbo and Hausa. English speakers struggle with them, but you won't:"},{"t":"table","head":["Vowel","Sounds like the start of…","Kana"],"rows":[["a","Ada","あ"],["i","Ifeoma","い"],["u","Uche (with lips relaxed, not rounded)","う"],["e","Emeka","え"],["o","Obi","お"]]},{"t":"h","text":"Syllables end in a vowel, like Yoruba"},{"t":"p","html":"Almost every Japanese syllable is a consonant + vowel, or a vowel alone. The only exception is ん (n). That's exactly how Yoruba syllables work. Nigerian names slot straight into Japanese: <b>A-yo → アヨ</b>, <b>Ke-mi → ケミ</b>, <b>E-me-ka → エメカ</b>."},{"t":"h","text":"Grammar that's kinder than you think"},{"t":"p","html":"• The verb comes last: わたし は ごはん を たべます = \"I rice eat\".<br>• No plurals, no \"a / the\", no masculine and feminine.<br>• Verbs don't change for I, you, he or she: たべます means I / you / he / she / we / they eat."},{"t":"tip","html":"Japanese often drops the final <b>u</b> in です and ます, so they sound like \"des\" and \"mas\"."}],"quiz":null},{"id":"f2","title":"Hiragana: the 46 basics","jp":"ひらがな","summary":"The core Japanese alphabet. Tap any character to hear it.","sections":[{"t":"p","html":"Hiragana is read in a grid: vowels across (a, i, u, e, o) and consonants down (k, s, t, n, h, m, y, r, w). Learn one row a day and you'll know them all in under two weeks."},{"t":"kana","set":"hira"},{"t":"tip","html":"Irregular sounds to watch: <b>し = shi</b>, <b>ち = chi</b>, <b>つ = tsu</b>, <b>ふ = fu</b> (a soft f, blowing gently), and <b>ん = n</b>, the only character that's just a consonant."},{"t":"tip","html":"Three characters change sound when they're used as grammar words (particles): <b>は → wa</b>, <b>へ → e</b>, and <b>を</b> is always <b>o</b>."},{"t":"h","text":"The Japanese r"},{"t":"p","html":"The ら row (ra, ri, ru, re, ro) is a quick tap of the tongue, halfway between r and l. It's the same tapped r you hear in Yoruba, so you'll get it right from day one."},{"t":"h","text":"Your first words"},{"t":"vocab","items":[["あい","愛","ai","love"],["いえ","家","ie","house"],["ねこ","猫","neko","cat"],["さくら","桜","sakura","cherry blossom"],["すし","寿司","sushi","sushi"],["ともだち","友達","tomodachi","friend"],["ありがとう","","arigatō","thanks"]]}],"quiz":null},{"id":"f3","title":"Hiragana: extra sounds","jp":"だくてん・ようおん","summary":"The two little marks, combined sounds, the small っ and long vowels.","sections":[{"t":"h","text":"Two little marks make new sounds"},{"t":"p","html":"Add <b>゛</b> (two dots, called <i>dakuten</i>) to voice the sound: か ka → が ga. Add <b>゜</b> (a small circle, <i>handakuten</i>) to the は row: は ha → ぱ pa."},{"t":"kana","set":"hira_dak"},{"t":"tip","html":"ぢ and づ sound the same as じ and ず and are rare. You'll almost always see じ and ず."},{"t":"h","text":"Combined sounds: small ゃ ゅ ょ"},{"t":"p","html":"A small ゃ, ゅ or ょ after an い-column character blends into one syllable: き + ゃ = <b>きゃ kya</b>. Compare full-size <b>きや</b> (ki-ya, two syllables)."},{"t":"kana","set":"hira_yo"},{"t":"h","text":"The small っ: a tiny pause"},{"t":"p","html":"A small <b>っ</b> doubles the next consonant with a short pause, like the break in \"book-keeper\"."},{"t":"vocab","items":[["きて","来て","kite","come (please)"],["きって","切手","kitte","postage stamp"],["がっこう","学校","gakkō","school"],["ざっし","雑誌","zasshi","magazine"]]},{"t":"h","text":"Long vowels change the meaning"},{"t":"p","html":"Holding a vowel for twice as long creates a different word. Long vowels are written by adding a vowel: ああ, いい, うう, えい / ええ, おう / おお."},{"t":"vocab","items":[["おばさん","","obasan","aunt"],["おばあさん","","obāsan","grandmother"],["ゆき","雪","yuki","snow"],["ゆうき","勇気","yūki","courage"],["びよういん","美容院","biyōin","beauty salon"],["びょういん","病院","byōin","hospital"]]},{"t":"tip","html":"Say びょういん (hospital, 4 beats: byo-o-i-n) and びよういん (beauty salon, 5 beats: bi-yo-o-i-n) out loud. Japanese is timed in equal beats, a bit like drumming."}],"quiz":{"id":"q-hira","title":"Hiragana quiz","kind":"kana","set":"hira"}},{"id":"f4","title":"Katakana: the 46 basics","jp":"カタカナ","summary":"The script for foreign words, names, brands, and your own name.","sections":[{"t":"p","html":"Katakana makes exactly the same sounds as hiragana, just with sharper, straighter shapes. You'll see it everywhere: anime titles, menus, car names and brand names."},{"t":"kana","set":"kata"},{"t":"h","text":"Tricky look-alikes"},{"t":"table","head":["Pair","How to tell them apart"],"rows":[["シ shi  /  ツ tsu","シ has its short strokes on the left and its long stroke sweeps UP; ツ has its short strokes on top and its long stroke sweeps DOWN"],["ン n  /  ソ so","Same rule: ン has its short stroke on the left and sweeps UP; ソ has its short stroke on top and sweeps DOWN"]]},{"t":"h","text":"The long-vowel bar ー"},{"t":"p","html":"In katakana, a long vowel is written with a bar: <b>コーヒー kōhī</b> (coffee), <b>ラーメン rāmen</b>."},{"t":"vocab","items":[["アニメ","","anime","anime"],["マンガ","","manga","manga (also 漫画)"],["ナイジェリア","","Naijeria","Nigeria"],["ラゴス","","Ragosu","Lagos"],["アブジャ","","Abuja","Abuja"],["カノ","","Kano","Kano"],["イバダン","","Ibadan","Ibadan"],["トヨタ","","Toyota","Toyota"],["ホンダ","","Honda","Honda"],["パン","","pan","bread"]]}],"quiz":null},{"id":"f5","title":"Katakana: foreign words & names","jp":"がいらいご","summary":"Extra sound combinations, anime titles, car names, and how to read them.","sections":[{"t":"p","html":"Katakana uses the same two marks and small ャ ュ ョ as hiragana:"},{"t":"kana","set":"kata_dak"},{"t":"kana","set":"kata_yo"},{"t":"h","text":"Extra combinations for foreign sounds"},{"t":"table","head":["Katakana","Sound","Example"],"rows":[["ファ フィ フェ フォ","fa fi fe fo","フェイス (face), イフェオマ (Ifeoma)"],["ティ ディ","ti di","パーティー (party), ディナー (dinner)"],["トゥ ドゥ","tu du","トゥンデ (Tunde)"],["ウィ ウェ ウォ","wi we wo","ウィンドウ (window)"],["シェ ジェ チェ","she je che","チェック (check)"],["ヴァ ヴィ ヴ","va vi vu","ヴィクター (Victor)"]]},{"t":"h","text":"Read these anime titles"},{"t":"vocab","items":[["ナルト","","Naruto","Naruto"],["ワンピース","","Wan Pīsu","One Piece"],["ドラゴンボール","","Doragon Bōru","Dragon Ball"],["ブリーチ","","Burīchi","Bleach"]]},{"t":"h","text":"Read these car names"},{"t":"vocab","items":[["カローラ","","Karōra","Corolla"],["カムリ","","Kamuri","Camry"],["ハイエース","","Haiēsu","HiAce"],["レクサス","","Rekusasu","Lexus"]]},{"t":"tip","html":"Japanese car auction sheets write model names in katakana. Being able to read them is a real skill in the tokunbo trade."},{"t":"h","text":"How English words become Japanese"},{"t":"p","html":"Because Japanese syllables end in a vowel, extra vowels are added: <b>bus → バス basu</b>, <b>milk → ミルク miruku</b>. After t and d, the added vowel is usually o: <b>test → テスト tesuto</b>, <b>bed → ベッド beddo</b>."}],"quiz":{"id":"q-kata","title":"Katakana quiz","kind":"kana","set":"kata"}},{"id":"f6","title":"Pitch accent","jp":"アクセント","summary":"Japanese uses high and low pitch, and Nigerian ears are already trained for it.","sections":[{"t":"p","html":"Yoruba, Igbo and Hausa are tonal languages, where pitch changes meaning. Japanese does something similar but simpler: each <b>beat</b> (called a <i>mora</i>) is either <b>high</b> or <b>low</b>. Most English speakers never hear this. You already can."},{"t":"h","text":"Beats (mora)"},{"t":"p","html":"Each kana is one beat. A small ゃゅょ joins the kana before it, so きゃ counts as one beat. But ん, the small っ and the second half of a long vowel each count as a <b>full beat</b>: にっぽん = に・っ・ぽ・ん (4 beats)."},{"t":"h","text":"Same sounds, different pitch"},{"t":"p","html":"These examples use standard (Tokyo) Japanese. The graph shows high and low; the hollow dot is a particle like が that follows the word."},{"t":"pitch","items":[{"w":"あめ","k":"雨","n":1,"en":"rain"},{"w":"あめ","k":"飴","n":0,"en":"candy"},{"w":"はし","k":"箸","n":1,"en":"chopsticks"},{"w":"はし","k":"橋","n":2,"en":"bridge"},{"w":"はし","k":"端","n":0,"en":"edge"},{"w":"はな","k":"花","n":2,"en":"flower"},{"w":"はな","k":"鼻","n":0,"en":"nose"}]},{"t":"tip","html":"花 (flower) and 鼻 (nose) sound identical on their own. Add a particle and you can hear the difference: <b>はなが</b> drops on が for flower, but stays high for nose."},{"t":"h","text":"The four patterns"},{"t":"table","head":["Pattern","Shape","Example"],"rows":[["平板 heiban (flat)","low start, rises and never drops, even on the particle","さくら (cherry blossom), 飴 candy"],["頭高 atamadaka (head-high)","high first beat, then drops","ねこ (cat), 雨 rain"],["中高 nakadaka (middle-high)","rises, then drops inside the word","あなた (you), ありがとう"],["尾高 odaka (tail-high)","rises and stays high to the end, drops on the particle","おとうと (younger brother), 花 flower"]]},{"t":"pitch","items":[{"w":"さくら","k":"桜","n":0,"en":"cherry blossom"},{"w":"ねこ","k":"猫","n":1,"en":"cat"},{"w":"あなた","k":"","n":2,"en":"you"},{"w":"ありがとう","k":"","n":2,"en":"thanks"},{"w":"おとうと","k":"弟","n":4,"en":"younger brother"}]},{"t":"tip","html":"In standard Tokyo Japanese, the first and second beats <b>always differ</b> in pitch: either low-high or high-low."},{"t":"tip","html":"Don't panic about pitch. Context makes your meaning clear almost all the time. Pitch is what makes you sound natural, and you're starting with a better ear than most learners in the world."}],"quiz":{"id":"q-pitch","title":"Pitch accent quiz","questions":[{"q":"In standard Japanese, 雨 (rain) is pronounced…","jp":"","options":["high then low","low then high","all high","all low"],"answer":0,"explain":""},{"q":"飴 (candy) is pronounced…","jp":"","options":["low then high (and stays high)","high then low","high, low, high","all low"],"answer":0,"explain":""},{"q":"Which pattern drops right after the first beat?","jp":"","options":["頭高 atamadaka","平板 heiban","尾高 odaka","中高 nakadaka"],"answer":0,"explain":""},{"q":"Which pattern never drops, even on a following particle?","jp":"","options":["平板 heiban","頭高 atamadaka","中高 nakadaka","尾高 odaka"],"answer":0,"explain":""},{"q":"花 (flower) and 鼻 (nose) sound the same alone. What reveals the difference?","jp":"","options":["Adding a particle like が","Saying it louder","Saying it slower","Nothing can"],"answer":0,"explain":""},{"q":"How many beats (mora) are in にっぽん?","jp":"","options":["4","3","2","5"],"answer":0,"explain":""},{"q":"In standard Tokyo Japanese, the first two beats of a word…","jp":"","options":["always differ in pitch","are always both high","are always both low","have no pattern"],"answer":0,"explain":""},{"q":"Why do many Nigerians find pitch accent easier than English speakers do?","jp":"","options":["Yoruba, Igbo and Hausa use pitch to change meaning","Japanese has no pitch","Nigerian English has pitch accent","It's taught in primary school"],"answer":0,"explain":""}]}}],"kana":{"hira":[[["あ","a"],["い","i"],["う","u"],["え","e"],["お","o"]],[["か","ka"],["き","ki"],["く","ku"],["け","ke"],["こ","ko"]],[["さ","sa"],["し","shi"],["す","su"],["せ","se"],["そ","so"]],[["た","ta"],["ち","chi"],["つ","tsu"],["て","te"],["と","to"]],[["な","na"],["に","ni"],["ぬ","nu"],["ね","ne"],["の","no"]],[["は","ha"],["ひ","hi"],["ふ","fu"],["へ","he"],["ほ","ho"]],[["ま","ma"],["み","mi"],["む","mu"],["め","me"],["も","mo"]],[["や","ya"],null,["ゆ","yu"],null,["よ","yo"]],[["ら","ra"],["り","ri"],["る","ru"],["れ","re"],["ろ","ro"]],[["わ","wa"],null,null,null,["を","wo"]],[["ん","n"],null,null,null,null]],"kata":[[["ア","a"],["イ","i"],["ウ","u"],["エ","e"],["オ","o"]],[["カ","ka"],["キ","ki"],["ク","ku"],["ケ","ke"],["コ","ko"]],[["サ","sa"],["シ","shi"],["ス","su"],["セ","se"],["ソ","so"]],[["タ","ta"],["チ","chi"],["ツ","tsu"],["テ","te"],["ト","to"]],[["ナ","na"],["ニ","ni"],["ヌ","nu"],["ネ","ne"],["ノ","no"]],[["ハ","ha"],["ヒ","hi"],["フ","fu"],["ヘ","he"],["ホ","ho"]],[["マ","ma"],["ミ","mi"],["ム","mu"],["メ","me"],["モ","mo"]],[["ヤ","ya"],null,["ユ","yu"],null,["ヨ","yo"]],[["ラ","ra"],["リ","ri"],["ル","ru"],["レ","re"],["ロ","ro"]],[["ワ","wa"],null,null,null,["ヲ","wo"]],[["ン","n"],null,null,null,null]],"hira_dak":[[["が","ga"],["ぎ","gi"],["ぐ","gu"],["げ","ge"],["ご","go"]],[["ざ","za"],["じ","ji"],["ず","zu"],["ぜ","ze"],["ぞ","zo"]],[["だ","da"],["ぢ","ji"],["づ","zu"],["で","de"],["ど","do"]],[["ば","ba"],["び","bi"],["ぶ","bu"],["べ","be"],["ぼ","bo"]],[["ぱ","pa"],["ぴ","pi"],["ぷ","pu"],["ぺ","pe"],["ぽ","po"]]],"kata_dak":[[["ガ","ga"],["ギ","gi"],["グ","gu"],["ゲ","ge"],["ゴ","go"]],[["ザ","za"],["ジ","ji"],["ズ","zu"],["ゼ","ze"],["ゾ","zo"]],[["ダ","da"],["ヂ","ji"],["ヅ","zu"],["デ","de"],["ド","do"]],[["バ","ba"],["ビ","bi"],["ブ","bu"],["ベ","be"],["ボ","bo"]],[["パ","pa"],["ピ","pi"],["プ","pu"],["ペ","pe"],["ポ","po"]]],"hira_yo":[[["きゃ","kya"],["きゅ","kyu"],["きょ","kyo"]],[["しゃ","sha"],["しゅ","shu"],["しょ","sho"]],[["ちゃ","cha"],["ちゅ","chu"],["ちょ","cho"]],[["にゃ","nya"],["にゅ","nyu"],["にょ","nyo"]],[["ひゃ","hya"],["ひゅ","hyu"],["ひょ","hyo"]],[["みゃ","mya"],["みゅ","myu"],["みょ","myo"]],[["りゃ","rya"],["りゅ","ryu"],["りょ","ryo"]],[["ぎゃ","gya"],["ぎゅ","gyu"],["ぎょ","gyo"]],[["じゃ","ja"],["じゅ","ju"],["じょ","jo"]],[["びゃ","bya"],["びゅ","byu"],["びょ","byo"]],[["ぴゃ","pya"],["ぴゅ","pyu"],["ぴょ","pyo"]]],"kata_yo":[[["キャ","kya"],["キュ","kyu"],["キョ","kyo"]],[["シャ","sha"],["シュ","shu"],["ショ","sho"]],[["チャ","cha"],["チュ","chu"],["チョ","cho"]],[["ニャ","nya"],["ニュ","nyu"],["ニョ","nyo"]],[["ヒャ","hya"],["ヒュ","hyu"],["ヒョ","hyo"]],[["ミャ","mya"],["ミュ","myu"],["ミョ","myo"]],[["リャ","rya"],["リュ","ryu"],["リョ","ryo"]],[["ギャ","gya"],["ギュ","gyu"],["ギョ","gyo"]],[["ジャ","ja"],["ジュ","ju"],["ジョ","jo"]],[["ビャ","bya"],["ビュ","byu"],["ビョ","byo"]],[["ピャ","pya"],["ピュ","pyu"],["ピョ","pyo"]]]}};
+const OUTLINE = {"tier1":[{"id":"u1","title":"Greetings & politeness","jp":"あいさつ","summary":"The everyday phrases Japanese people say dozens of times a day.","quiz":"q-u1"},{"id":"u2","title":"Introducing yourself","jp":"じこしょうかい","summary":"Say who you are, where you're from and what you do, the Japanese way.","quiz":"q-u2"},{"id":"u3","title":"Numbers, money & age","jp":"すうじ","summary":"Count from 0 to 10,000, ask prices, give your age and phone number.","quiz":"q-u3"},{"id":"u4","title":"Time, days & dates","jp":"じかん","summary":"Tell the time, name the days of the week, and give dates like your birthday.","quiz":"q-u4"},{"id":"u5","title":"Family","jp":"かぞく","summary":"Japanese has two sets of family words: humble ones for your family, respectful ones for other people's.","quiz":"q-u5"},{"id":"u6","title":"Food & drink","jp":"たべもの","summary":"Name foods and drinks, say what you like, and explain what you can't eat.","quiz":"q-u6"},{"id":"u7","title":"Ordering food","jp":"ちゅうもん","summary":"Survive a Japanese restaurant and convenience store, from the greeting to paying.","quiz":"q-u7"},{"id":"u8","title":"Directions & transport","jp":"みち","summary":"Ask where things are, understand simple directions and buy a ticket.","quiz":"q-u8"},{"id":"u9","title":"Shopping","jp":"かいもの","summary":"Point, ask, compare and buy.","quiz":"q-u9"},{"id":"u10","title":"Daily-life verbs","jp":"まいにち","summary":"Talk about your day with 15 key verbs in the polite ます form.","quiz":"q-u10"},{"id":"u11","title":"Your first 50 kanji","jp":"かんじ","summary":"50 of the most useful beginner (JLPT N5) kanji, with meanings, readings and real words.","quiz":"q-u11"}],"tier2":[{"id":"b1","title":"Keigo: polite business speech","jp":"けいご","summary":"The three levels of polite Japanese, and the special verbs every workplace uses."},{"id":"b2","title":"Business etiquette, phone & email","jp":"ビジネスマナー","summary":"Business cards, bowing, phone calls, emails and interviews."},{"id":"guide","title":"Road to Japan","jp":"にほんへの みち","summary":"Scholarships, the JLPT exam and working in Japan, the honest version for Nigerians."}],"dialogues":[{"id":"d1"},{"id":"d2"},{"id":"d3"},{"id":"d4"},{"id":"d5"}]};
+const API = "https://nihongo-naija-api.onrender.com";
+
+// ------------------------------------------------------------ state
+// No accounts: everything is open and progress lives in this browser. Old logins are cleared.
+localStorage.removeItem("nn_token"); localStorage.removeItem("nn_user");
+const S = {
+  progress: JSON.parse(localStorage.getItem("nn_progress") || "{}"),
+  content: {1: null, 2: null},
+  config: {support_email: ""},
+};
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tier = () => 2;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toast(msg, ms = 3500){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),ms);}
+function go(h){ if(location.hash===h) render(); else location.hash=h; }
+
+// ------------------------------------------------------------ API
+let wakingEl = null;
+function showWaking(on){
+  if(on && !wakingEl){wakingEl=document.createElement("div");wakingEl.className="waking";wakingEl.textContent="Connecting… the first visit of the day can take up to a minute.";document.body.appendChild(wakingEl);}
+  if(!on && wakingEl){wakingEl.remove();wakingEl=null;}
+}
+async function api(path, opts = {}){
+  const headers = {"Content-Type":"application/json"};
+  const ctrl = new AbortController();
+  const to = setTimeout(() => ctrl.abort(), 80000);
+  const slow = setTimeout(() => showWaking(true), 4000);
+  try{
+    const r = await fetch(API + path, {method: opts.method || "GET", headers, body: opts.body ? JSON.stringify(opts.body) : undefined, signal: ctrl.signal});
+    let data = {}; try{ data = await r.json(); }catch(e){}
+    if(!r.ok){ const e = new Error(data.error || "Something went wrong. Please try again."); e.status = r.status; e.data = data; throw e; }
+    return data;
+  }catch(e){
+    if(e.name === "AbortError") throw new Error("The server took too long to answer. Please try again.");
+    if(!e.status) throw new Error("Can't reach the server. Check your internet connection and try again.");
+    throw e;
+  }finally{ clearTimeout(to); clearTimeout(slow); showWaking(false); }
+}
+async function getContent(t){
+  if(!S.content[t]) S.content[t] = await fetch(`data/tier${t}.json`).then(r => { if(!r.ok) throw new Error("Please check your connection and try again."); return r.json(); });
+  return S.content[t];
+}
+
+// ------------------------------------------------------------ progress
+function blankProgress(){ return {lessons:{}, quizzes:{}, srs:{}, srsNew:{}, written:{}, dialogues:{}}; }
+function P(){ const p = S.progress; for(const k of Object.keys(blankProgress())) if(!p[k]) p[k] = blankProgress()[k]; return p; }
+function mergeProgress(a, b){
+  const out = blankProgress(); a = a || {}; b = b || {};
+  for(const k of ["lessons","dialogues"]) out[k] = Object.assign({}, a[k] || {}, b[k] || {});
+  out.written = Object.assign({}, a.written || {});
+  for(const [c, n] of Object.entries(b.written || {})) out.written[c] = Math.max(out.written[c] || 0, n);
+  out.quizzes = Object.assign({}, a.quizzes || {});
+  for(const [id, q] of Object.entries(b.quizzes || {})){
+    const x = out.quizzes[id] || {best:0, passed:false};
+    out.quizzes[id] = {best: Math.max(x.best || 0, q.best || 0), passed: !!(x.passed || q.passed)};
+  }
+  out.srs = Object.assign({}, a.srs || {});
+  for(const [id, c] of Object.entries(b.srs || {})){ const x = out.srs[id]; if(!x || (c.t || 0) > (x.t || 0)) out.srs[id] = c; }
+  out.srsNew = (a.srsNew && b.srsNew) ? ((a.srsNew.date || "") >= (b.srsNew.date || "") ? a.srsNew : b.srsNew) : (a.srsNew || b.srsNew || {});
+  return out;
+}
+function save(){ localStorage.setItem("nn_progress", JSON.stringify(S.progress)); return Promise.resolve(); }
+
+// ------------------------------------------------------------ catalogue
+const FREE_ITEMS = [
+  {id:"f1"},{id:"f2"},{id:"f3", quiz:"q-hira"},{id:"f4"},{id:"f5", quiz:"q-kata"},{id:"f6", quiz:"q-pitch"}];
+function lessonMeta(id){
+  const f = FREE.lessons.find(l => l.id === id); if(f) return Object.assign({tier:0}, f);
+  const u = OUTLINE.tier1.find(l => l.id === id); if(u) return Object.assign({tier:1}, u);
+  const b = OUTLINE.tier2.find(l => l.id === id); if(b) return Object.assign({tier:2}, b);
+  return null;
+}
+const ALL_LESSONS = ["f1","f2","f3","f4","f5","f6"].concat(OUTLINE.tier1.map(l=>l.id)).concat(OUTLINE.tier2.map(l=>l.id));
+const ALL_QUIZZES = ["q-hira","q-kata","q-pitch"].concat(OUTLINE.tier1.map(l=>l.quiz)).concat(["q-biz","q-mock"]);
+const ALL_DIALOGUES = OUTLINE.dialogues.map(d => d.id);
+const CERT_QUIZZES = ["q-hira","q-kata","q-pitch"].concat(OUTLINE.tier1.map(l=>l.quiz)).concat(["q-biz"]);
+const QUIZ_NAMES = {"q-hira":"Hiragana quiz","q-kata":"Katakana quiz","q-pitch":"Pitch accent quiz","q-biz":"Business Japanese quiz","q-mock":"JLPT N5-style practice test"};
+OUTLINE.tier1.forEach(l => QUIZ_NAMES[l.quiz] = l.title + " quiz");
+function stats(){
+  const p = P();
+  const L = ALL_LESSONS.filter(id => p.lessons[id]).length;
+  const Qz = ALL_QUIZZES.filter(id => (p.quizzes[id] || {}).passed).length;
+  const D = ALL_DIALOGUES.filter(id => p.dialogues[id]).length;
+  const total = ALL_LESSONS.length + ALL_QUIZZES.length + ALL_DIALOGUES.length;
+  const part = (ls, qs, ds) => { const t = ls.length + qs.length + ds.length; const d = ls.filter(i=>p.lessons[i]).length + qs.filter(i=>(p.quizzes[i]||{}).passed).length + ds.filter(i=>p.dialogues[i]).length; return {d, t, pct: Math.round(100*d/t)}; };
+  return {
+    all: {d: L+Qz+D, t: total, pct: Math.round(100*(L+Qz+D)/total)},
+    t0: part(["f1","f2","f3","f4","f5","f6"], ["q-hira","q-kata","q-pitch"], []),
+    t1: part(OUTLINE.tier1.map(l=>l.id), OUTLINE.tier1.map(l=>l.quiz), []),
+    t2: part(OUTLINE.tier2.map(l=>l.id), ["q-biz","q-mock"], ALL_DIALOGUES),
+  };
+}
+function bar(pct){ return `<div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><div style="width:${pct}%"></div></div>`; }
+
+// ------------------------------------------------------------ speech
+let jaVoice = null;
+function pickVoice(){ const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || []; jaVoice = vs.find(v => /^ja/i.test(v.lang)) || null; }
+if(window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text, auto){
+  if(!window.speechSynthesis){ if(!auto) toast("Audio isn't supported in this browser."); return; }
+  pickVoice();
+  if(!jaVoice){ if(auto) return; toast("Your device has no Japanese voice installed. On Android: Settings › Languages › Text-to-speech › install Japanese.", 6000); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/[()（）]/g, "")); u.lang = "ja-JP"; u.voice = jaVoice; u.rate = .85;
+  speechSynthesis.speak(u);
+}
+const sayBtn = t => `<button class="say" data-say="${esc(t)}">Listen</button>`;
+
+// ------------------------------------------------------------ rendering: lesson sections
+function morae(w){ const small = "ゃゅょぁぃぅぇぉャュョァィゥェォ"; const out = []; for(const ch of w){ if(small.includes(ch) && out.length) out[out.length-1] += ch; else out.push(ch); } return out; }
+function pitchSVG(word, n){
+  const m = morae(word); const L = m.length;
+  const lv = m.map((_, i) => n === 0 ? (i === 0 ? 0 : 1) : n === 1 ? (i === 0 ? 1 : 0) : (i === 0 ? 0 : (i < n ? 1 : 0)));
+  const part = n === 0 ? 1 : 0; const all = lv.concat([part]);
+  const step = 34, W = step * (L + 1) + 10, y = v => v ? 14 : 44;
+  let pts = all.map((v, i) => `${20 + i*step},${y(v)}`).join(" ");
+  let s = `<svg viewBox="0 0 ${W} 86" width="${W}" height="86" role="img" aria-label="pitch pattern">`;
+  s += `<polyline points="${pts}" fill="none" stroke="#bc002d" stroke-width="2.5"/>`;
+  all.forEach((v, i) => { const last = i === L; s += `<circle cx="${20+i*step}" cy="${y(v)}" r="6" fill="${last ? "#fff" : "#bc002d"}" stroke="#bc002d" stroke-width="2.5"/>`; });
+  m.forEach((c, i) => { s += `<text x="${20+i*step}" y="76" text-anchor="middle" font-size="18" style="font-family:var(--jp)">${esc(c)}</text>`; });
+  s += `<text x="${20+L*step}" y="76" text-anchor="middle" font-size="15" fill="#6b6460" style="font-family:var(--jp)">が</text></svg>`;
+  return s;
+}
+function kanaGrid(set){
+  const rows = FREE.kana[set]; const cols = rows[0].length;
+  let h = `<div class="kana-grid ${cols === 3 ? "c3" : ""}">`;
+  rows.forEach(r => r.forEach(c => { h += c ? `<div class="kana" data-say="${esc(c[0])}"><div class="c">${esc(c[0])}</div><div class="rr">${esc(c[1])}</div></div>` : `<div class="kana empty"></div>`; }));
+  return h + "</div><p class='muted' style='font-size:14px'>Tap a character to hear it.</p>";
+}
+function renderSections(secs){
+  return secs.map(s => {
+    switch(s.t){
+      case "p": return `<p>${s.html}</p>`;
+      case "h": return `<h3>${esc(s.text)}</h3>`;
+      case "tip": return `<p class="tip">${s.html}</p>`;
+      case "table": return `<div class="tablewrap"><table class="t"><thead><tr>${s.head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${s.rows.map(r=>`<tr>${r.map(c=>`<td class="jp">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      case "vocab": return `<div class="tablewrap"><table class="t vocab"><tbody>${s.items.map(v=>`<tr><td class="w">${esc(v[0])}</td><td class="k">${esc(v[1])}</td><td><i>${esc(v[2])}</i></td><td>${esc(v[3])}</td><td>${sayBtn(v[1] && /[\u3040-\u30ff]/.test(v[0]) ? v[0] : (v[1] || v[0]))}</td></tr>`).join("")}</tbody></table></div>`;
+      case "ex": return `<ul class="ex">${s.items.map(e=>`<li><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div style="flex:1"><div class="j">${esc(e[0])}</div><div class="r">${esc(e[1])}</div><div>${esc(e[2])}</div></div>${/[\u3040-\u30ff\u4e00-\u9fff]/.test(e[0]) ? sayBtn(e[0]) : ""}</div></li>`).join("")}</ul>`;
+      case "kana": return kanaGrid(s.set);
+      case "pitch": return `<div class="pitch-list">${s.items.map(p=>`<div class="pitch-card"><div class="row" style="justify-content:space-between"><span class="k">${esc(p.k || p.w)}</span><span class="muted">${esc(p.en)}</span></div>${pitchSVG(p.w, p.n)}</div>`).join("")}</div>`;
+      case "kanji": return `<div class="kanji-grid">${s.items.map(k=>`<div class="kj"><div class="c">${esc(k[0])}</div><div class="m">${esc(k[1])}</div><div class="rd">${esc(k[2])}<br>${esc(k[3])}</div><div class="e">${esc(k[4])}</div></div>`).join("")}</div>`;
+    }
+    return "";
+  }).join("");
+}
+
+// ------------------------------------------------------------ nav
+function renderNav(){
+  const h = location.hash.slice(2).split("/")[0];
+  const a = (href, label, extra = "") => `<a href="#/${href}" class="${h === href ? "on" : ""} ${extra}">${label}</a>`;
+  $("#nav").innerHTML = a("learn", "Lessons") + a("cards", "Flashcards", "hide-m") + a("write", "Writing", "hide-m") + a("talk", "Dialogues", "hide-m");
+}
+
+// ------------------------------------------------------------ views
+const V = {};
+
+V.home = () => V.learn();
+
+function li(href, icon, title, sub, state, end = ""){
+  const cls = state === "done" ? "done" : state === "lock" ? "lock" : "";
+  return `<a class="li" href="${href}"><div class="ic ${cls}">${state === "done" ? "✓" : state === "lock" ? "🔒" : esc(icon)}</div><div><div class="t">${esc(title)}</div><div class="s">${esc(sub)}</div></div><div class="end">${end}</div></a>`;
+}
+function quizEnd(id){ const q = P().quizzes[id]; return q ? (q.passed ? `✓ ${q.best}%` : `Best ${q.best}%`) : "Quiz"; }
+V.learn = () => {
+  const st = stats(), p = P(), t = tier();
+  let h = `<h1>Your Japanese journey</h1>
+  <div class="card"><div class="row" style="justify-content:space-between"><b>Overall progress</b><b>${st.all.pct}%</b></div>${bar(st.all.pct)}
+  <p class="muted" style="margin:8px 0 0;font-size:15px">${st.all.d} of ${st.all.t} steps complete. Your progress is saved in this browser.</p></div>`;
+  h += `<h2>Foundation</h2>${bar(st.t0.pct)}<div class="lesson-list" style="margin-top:12px">`;
+  FREE_ITEMS.forEach(it => {
+    const l = lessonMeta(it.id);
+    h += li(`#/lesson/${l.id}`, l.jp[0], l.title, l.summary, p.lessons[l.id] ? "done" : "");
+    if(it.quiz) h += li(`#/quiz/${it.quiz}`, "?", QUIZ_NAMES[it.quiz], "Test yourself. Pass mark 70%", (p.quizzes[it.quiz] || {}).passed ? "done" : "", quizEnd(it.quiz));
+  });
+  h += li("#/name", "名", "Write your name in Japanese", "Turn your name into katakana and share it", "");
+  h += `</div><h2>Survival Japanese</h2>${bar(st.t1.pct)}`;
+  if(t < 1) h += `<div class="card row" style="justify-content:space-between"><span>11 practical lessons and quizzes, free with an account.</span><a class="btn" href="#/register">Create free account</a></div>`;
+  h += `<div class="lesson-list" style="margin-top:12px">`;
+  OUTLINE.tier1.forEach(l => {
+    h += li(`#/lesson/${l.id}`, l.jp[0], l.title, l.summary, t < 1 ? "lock" : p.lessons[l.id] ? "done" : "");
+    if(t >= 1) h += li(`#/quiz/${l.quiz}`, "?", l.title + " quiz", "Pass mark 70%", (p.quizzes[l.quiz] || {}).passed ? "done" : "", quizEnd(l.quiz));
+  });
+  h += `</div><h2>Fluency Tools</h2>${bar(st.t2.pct)}`;
+  if(t < 2) h += `<div class="card row" style="justify-content:space-between"><span>Flashcards, writing, dialogues, business Japanese and your certificate. Free with an account.</span><a class="btn" href="#/register">Create free account</a></div>`;
+  const lk = t < 2 ? "lock" : "";
+  const due = t >= 2 && S.content[2] ? srsCounts().due : null;
+  h += `<div class="lesson-list" style="margin-top:12px">`;
+  h += li("#/cards", "札", "Flashcards", "Smart review: cards return just before you'd forget them", lk, due != null ? `${due} due` : "");
+  h += li("#/write", "書", "Writing practice", "Trace kana and kanji with stroke-order guides", lk);
+  h += li("#/talk", "話", "Dialogue partner", "Restaurant, konbini, station, homestay, interview", lk, t >= 2 ? `${ALL_DIALOGUES.filter(i=>p.dialogues[i]).length}/${ALL_DIALOGUES.length}` : "");
+  OUTLINE.tier2.forEach(l => h += li(`#/lesson/${l.id}`, l.jp[0], l.title, l.summary, lk || (p.lessons[l.id] ? "done" : "")));
+  h += li("#/quiz/q-biz", "?", "Business Japanese quiz", "Pass mark 70%", lk || ((p.quizzes["q-biz"]||{}).passed ? "done" : ""), t >= 2 ? quizEnd("q-biz") : "");
+  h += li("#/quiz/q-mock", "N5", "JLPT N5-style practice test", "30 questions. Pass mark 60%", lk || ((p.quizzes["q-mock"]||{}).passed ? "done" : ""), t >= 2 ? quizEnd("q-mock") : "");
+  h += li("#/cert", "証", "Your certificate", "Finish all quizzes to earn it", lk);
+  h += `</div>`;
+  return h;
+};
+
+async function findLesson(id){
+  const meta = lessonMeta(id); if(!meta) return null;
+  if(meta.tier === 0) return {meta, lesson: FREE.lessons.find(l => l.id === id)};
+  if(tier() < meta.tier) return {meta, locked: true};
+  const c = await getContent(meta.tier);
+  let lesson = null;
+  if(meta.tier === 1) lesson = c.lessons.find(l => l.id === id);
+  else lesson = id === "guide" ? c.guide : c.business.find(l => l.id === id);
+  return {meta, lesson};
+}
+V.lesson = async (id) => {
+  const r = await findLesson(id);
+  if(!r) return notFound();
+  const L = r.lesson, done = P().lessons[id];
+  const quizId = L.quiz && L.quiz.id;
+  const order = ALL_LESSONS; const idx = order.indexOf(id); const nextId = order[idx + 1];
+  const next = nextId ? lessonMeta(nextId) : null;
+  return `<a href="#/learn">← All lessons</a>
+  <div class="row" style="margin-top:10px"><span class="pill ${r.meta.tier===0?"green":r.meta.tier===2?"gold":""}">${["Foundation","Survival Japanese","Fluency Tools"][r.meta.tier]}</span></div>
+  <h1><span class="jp" style="color:var(--red)">${esc(L.jp)}</span> ${esc(L.title)}</h1><p class="muted">${esc(L.summary)}</p>
+  ${renderSections(L.sections)}
+  <div class="card row" style="justify-content:space-between;margin-top:26px">
+   ${done ? `<span class="ok-msg" style="margin:0">✓ Lesson complete</span>` : `<button class="btn green" data-action="complete" data-id="${id}">I've finished this lesson ✓</button>`}
+   <div class="row">${quizId ? `<a class="btn" href="#/quiz/${quizId}">Take the quiz →</a>` : ""}${next ? `<a class="btn ghost" href="#/lesson/${next.id}">Next: ${esc(next.title)} →</a>` : ""}</div>
+  </div>`;
+};
+
+// ------------------------------------------------------------ quizzes
+let QZ = null;
+function kanaQuiz(set){
+  const skip = ["ぢ","づ","ヂ","ヅ"];
+  const flat = rows => { const o = []; rows.forEach(r => r.forEach(c => c && !skip.includes(c[0]) && o.push(c))); return o; };
+  const basic = flat(FREE.kana[set]), extra = flat(FREE.kana[set+"_dak"]).concat(flat(FREE.kana[set+"_yo"]));
+  const picks = shuffle(basic).slice(0, 12).map(c => [c, basic]).concat(shuffle(extra).slice(0, 4).map(c => [c, extra]));
+  return shuffle(picks).map(([c, pool], i) => {
+    const seen = new Set([c[1]]); const d = [];
+    for(const x of shuffle(pool)){ if(!seen.has(x[1])){ seen.add(x[1]); d.push(x); } if(d.length === 3) break; }
+    if(i % 2 === 0) return {q: "What sound does this make?", jp: c[0], options: [c[1]].concat(d.map(x => x[1])), answer: 0, explain: `${c[0]} = ${c[1]}`};
+    return {q: `Which character is "${c[1]}"?`, jp: "", options: [c[0]].concat(d.map(x => x[0])), answer: 0, explain: `${c[1]} = ${c[0]}`, big: true};
+  });
+}
+async function getQuiz(id){
+  if(id === "q-hira") return {id, title: "Hiragana quiz", need: 0, pass: 70, questions: kanaQuiz("hira")};
+  if(id === "q-kata") return {id, title: "Katakana quiz", need: 0, pass: 70, questions: kanaQuiz("kata")};
+  if(id === "q-pitch"){ const q = FREE.lessons.find(l => l.id === "f6").quiz; return {id, title: q.title, need: 0, pass: 70, questions: q.questions}; }
+  const t1 = OUTLINE.tier1.find(l => l.quiz === id);
+  if(t1){ if(tier() < 1) return {id, title: QUIZ_NAMES[id], need: 1, locked: true}; const c = await getContent(1); const q = c.lessons.find(l => l.id === t1.id).quiz; return {id, title: q.title, need: 1, pass: 70, questions: q.questions}; }
+  if(id === "q-biz" || id === "q-mock"){
+    if(tier() < 2) return {id, title: QUIZ_NAMES[id], need: 2, locked: true};
+    const c = await getContent(2);
+    if(id === "q-biz"){ const q = c.business[1].quiz; return {id, title: q.title, need: 2, pass: 70, questions: q.questions}; }
+    return {id, title: c.mock.title, need: 2, pass: c.mock.pass, intro: c.mock.intro, questions: c.mock.questions, keepOrder: true};
+  }
+  return null;
+}
+function prepQuestions(qs, keepOrder){
+  const list = keepOrder ? qs.slice() : shuffle(qs);
+  return list.map(q => { const opts = q.options.map((o, i) => ({o, ok: i === q.answer})); const sh = shuffle(opts); return Object.assign({}, q, {options: sh.map(x => x.o), answer: sh.findIndex(x => x.ok)}); });
+}
+V.quiz = async (id) => {
+  const q = await getQuiz(id);
+  if(!q) return notFound();
+  QZ = {id, title: q.title, pass: q.pass, qs: prepQuestions(q.questions, q.keepOrder), i: 0, score: 0, answered: false, intro: q.intro};
+  return quizHTML();
+};
+function quizHTML(){
+  const z = QZ;
+  if(z.i >= z.qs.length){
+    const pct = Math.round(100 * z.score / z.qs.length), passed = pct >= z.pass;
+    const p = P(); const old = p.quizzes[z.id] || {best:0, passed:false};
+    p.quizzes[z.id] = {best: Math.max(old.best, pct), passed: old.passed || passed};
+    save(true);
+    return `<h1>${esc(z.title)}</h1><div class="card" style="text-align:center"><div class="score" style="color:${passed ? "var(--green)" : "var(--red)"}">${pct}%</div>
+    <p><b>${z.score} of ${z.qs.length} correct.</b> ${passed ? "<span class='jp'>すごい!</span> You passed." : `You need ${z.pass}% to pass. Review the lesson and try again: every attempt helps it stick.`}</p>
+    <div class="row" style="justify-content:center"><a class="btn ghost" href="#/learn">Back to lessons</a><button class="btn" data-action="retry">Try again</button></div></div>`;
+  }
+  const q = z.qs[z.i];
+  const long = q.jp && q.jp.length > 12;
+  return `<a href="#/learn">← Leave quiz</a><div class="row" style="justify-content:space-between;margin-top:10px"><b>${esc(z.title)}</b><span class="muted">Question ${z.i+1} of ${z.qs.length}</span></div>
+  ${bar(Math.round(100*z.i/z.qs.length))}
+  ${z.i === 0 && z.intro ? `<div class="tip">${esc(z.intro)}</div>` : ""}
+  <div class="card"><div class="quiz-q">${esc(q.q)}</div>${q.jp ? `<div class="quiz-jp ${long ? "long" : ""}">${esc(q.jp)}</div>` : ""}
+  <div class="opts">${q.options.map((o, i) => `<button class="opt ${q.big ? "jp" : ""}" style="${q.big ? "font-size:30px;text-align:center" : ""}" data-opt="${i}">${esc(o)}</button>`).join("")}</div>
+  <div id="fb"></div></div>`;
+}
+function answerQuiz(i){
+  const z = QZ; if(!z || z.answered) return; z.answered = true;
+  const q = z.qs[z.i], ok = i === q.answer; if(ok) z.score++;
+  document.querySelectorAll(".opt").forEach((b, j) => { b.disabled = true; if(j === q.answer) b.classList.add("correct"); else if(j === i) b.classList.add("wrong"); });
+  $("#fb").innerHTML = `<div class="feedback ${ok ? "ok" : "no"}"><b>${ok ? "Correct." : "Not quite."}</b> ${esc(q.explain || (ok ? "" : "The right answer is: " + q.options[q.answer]))}</div>
+  <div style="margin-top:12px;text-align:right"><button class="btn" data-action="nextq">${z.i + 1 < z.qs.length ? "Next →" : "See my score"}</button></div>`;
+  if(q.jp && q.jp.length <= 12 && /[\u3040-\u30ff\u4e00-\u9fff]/.test(q.jp)) say(q.jp, true);
+}
+
+// ------------------------------------------------------------ name tool
+const NAME_DICT = {david:"デイビッド",michael:"マイケル",john:"ジョン",mary:"メアリー",grace:"グレース",blessing:"ブレッシング",joy:"ジョイ",peter:"ピーター",paul:"ポール",daniel:"ダニエル",samuel:"サミュエル",esther:"エスター",victor:"ビクター",faith:"フェイス",precious:"プレシャス",emmanuel:"エマニュエル",joseph:"ジョセフ",mercy:"マーシー",favour:"フェイバー",favor:"フェイバー",godwin:"ゴッドウィン",stephen:"スティーブン",james:"ジェームズ",elizabeth:"エリザベス",sarah:"サラ",ruth:"ルース",deborah:"デボラ",rebecca:"レベッカ",jennifer:"ジェニファー",christopher:"クリストファー",kelvin:"ケルビン",kevin:"ケビン",mark:"マーク",matthew:"マシュー",andrew:"アンドリュー",anthony:"アンソニー",charles:"チャールズ",mohammed:"ムハンマド",muhammad:"ムハンマド",mohammad:"ムハンマド",ahmed:"アハメド",fatima:"ファティマ",hope:"ホープ",gift:"ギフト",patience:"ペイシェンス",prince:"プリンス",princess:"プリンセス",success:"サクセス",justice:"ジャスティス",goodluck:"グッドラック",chris:"クリス",jude:"ジュード",john_paul:"ジョンポール",mike:"マイク",tony:"トニー",vivian:"ビビアン",gloria:"グロリア",angela:"アンジェラ",jessica:"ジェシカ",george:"ジョージ",richard:"リチャード",william:"ウィリアム",henry:"ヘンリー",martha:"マーサ",comfort:"カムフォート",benjamin:"ベンジャミン",isaac:"アイザック",jacob:"ジェイコブ",moses:"モーゼス",abraham:"エイブラハム",solomon:"ソロモン",micheal:"マイケル"};
+const KT = {"":["ア","イ","ウ","エ","オ"],k:["カ","キ","ク","ケ","コ"],g:["ガ","ギ","グ","ゲ","ゴ"],s:["サ","シ","ス","セ","ソ"],z:["ザ","ジ","ズ","ゼ","ゾ"],t:["タ","ティ","トゥ","テ","ト"],d:["ダ","ディ","ドゥ","デ","ド"],n:["ナ","ニ","ヌ","ネ","ノ"],h:["ハ","ヒ","フ","ヘ","ホ"],f:["ファ","フィ","フ","フェ","フォ"],b:["バ","ビ","ブ","ベ","ボ"],p:["パ","ピ","プ","ペ","ポ"],m:["マ","ミ","ム","メ","モ"],y:["ヤ","イ","ユ","イェ","ヨ"],r:["ラ","リ","ル","レ","ロ"],l:["ラ","リ","ル","レ","ロ"],w:["ワ","ウィ","ウ","ウェ","ウォ"],v:["ヴァ","ヴィ","ヴ","ヴェ","ヴォ"],j:["ジャ","ジ","ジュ","ジェ","ジョ"],ch:["チャ","チ","チュ","チェ","チョ"],sh:["シャ","シ","シュ","シェ","ショ"],ts:["ツァ","ツィ","ツ","ツェ","ツォ"],ny:["ニャ","ニ","ニュ","ニェ","ニョ"],ky:["キャ","キ","キュ","キェ","キョ"],gy:["ギャ","ギ","ギュ","ギェ","ギョ"],ry:["リャ","リ","リュ","リェ","リョ"],my:["ミャ","ミ","ミュ","ミェ","ミョ"],by:["ビャ","ビ","ビュ","ビェ","ビョ"],py:["ピャ","ピ","ピュ","ピェ","ピョ"],hy:["ヒャ","ヒ","ヒュ","ヒェ","ヒョ"]};
+const VOW = {a:0,i:1,u:2,e:3,o:4};
+function wordToKata(w){
+  let s = w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
+  if(!s) return "";
+  if(NAME_DICT[s]) return NAME_DICT[s];
+  s = s.replace(/c(?=[eiy])/g, "s").replace(/ck/g, "k").replace(/c(?!h)/g, "k").replace(/q/g, "k").replace(/x/g, "ks").replace(/th/g, "t").replace(/ph/g, "f");
+  let out = "", i = 0;
+  const isV = ch => ch in VOW;
+  while(i < s.length){
+    const c = s[i];
+    if(isV(c)){ out += KT[""][VOW[c]]; i++; continue; }
+    let cons = c;
+    const two = s.substr(i, 2);
+    if(["ch","sh","ts"].includes(two) || (["ny","ky","gy","ry","my","by","py","hy"].includes(two) && isV(s[i+2] || ""))){ cons = two; }
+    const after = s[i + cons.length] || "";
+    if(cons === "n" && !isV(after) && after !== "y"){ out += "ン"; i++; continue; }
+    if(cons === "m" && ["b","p","m"].includes(after)){ out += "ン"; i++; continue; }
+    if(cons.length === 1 && after === c && c !== "n"){ out += "ッ"; i++; continue; }
+    if(isV(after)){ out += KT[cons][VOW[after]]; i += cons.length + 1; continue; }
+    out += ({t:"ト",d:"ド",ch:"チ",sh:"シュ",j:"ジ",y:"イ",w:"ウ"})[cons] || (KT[cons] ? KT[cons][2] : "");
+    i += cons.length;
+  }
+  return out;
+}
+function nameToKata(name){ return name.trim().split(/[\s\-]+/).filter(Boolean).map(wordToKata).filter(Boolean).join("・"); }
+V.name = () => `<a href="#/learn">← Back</a><h1>Write your name in Japanese</h1>
+<p>Foreign names are written in <b>katakana</b>. Type your name (first name, or full name) and see it in Japanese.</p>
+<div class="form" style="max-width:520px"><input id="nm" placeholder="e.g. Chukwuemeka, Aisha, Tunde" autocomplete="off" maxlength="60"></div>
+<div class="namebox" id="nmout">…</div>
+<div class="row"><button class="btn ghost" data-action="saynm">Listen</button><a class="btn green" id="nmshare" target="_blank" rel="noopener" href="#">Share on WhatsApp</a></div>
+<div class="tip">This is a sound-based spelling. Japanese friends may write your name slightly differently, and that's normal. Want to read every character? Start the free <a href="#/lesson/f4">katakana lesson</a>.</div>`;
+function updateName(){
+  const v = $("#nm").value; const k = nameToKata(v) || "…";
+  $("#nmout").textContent = k;
+  const url = location.origin + location.pathname;
+  $("#nmshare").href = "https://wa.me/?text=" + encodeURIComponent(`My name in Japanese is ${k} 🇯🇵 Find out yours free: ${url}#/name`);
+}
+
+// ------------------------------------------------------------ flashcards (spaced repetition)
+function buildDeck(){
+  const deck = [];
+  const add = (deckName, front, reading, meaning) => deck.push({id: deckName + ":" + front + "|" + meaning.slice(0, 24), deck: deckName, front, reading, meaning});
+  ["hira","kata"].forEach(set => FREE.kana[set].forEach(r => r.forEach(c => c && add(set === "hira" ? "Hiragana" : "Katakana", c[0], c[1], set === "hira" ? "hiragana character" : "katakana character"))));
+  const c1 = S.content[1];
+  if(c1){
+    c1.lessons.forEach(l => l.sections.forEach(s => {
+      if(s.t === "vocab") s.items.forEach(v => add("Vocabulary", v[1] && /[\u4e00-\u9fff]/.test(v[1]) ? v[1] : v[0], [v[1] && /[\u4e00-\u9fff]/.test(v[1]) ? v[0] : v[1], v[2]].filter(Boolean).join(" · "), v[3]));
+      if(s.t === "kanji") s.items.forEach(k => add("Kanji", k[0], k[2] + " / " + k[3], k[1] + "  (" + k[4] + ")"));
+    }));
+  }
+  return deck;
+}
+function today(){ const d = new Date(); return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate(); }
+const NEW_PER_DAY = 15;
+let CARDS = {deck: [], filter: "All", queue: [], cur: null, flipped: false};
+function srsCounts(){
+  const deck = buildDeck(), srs = P().srs, nowT = Date.now();
+  const f = CARDS.filter;
+  const inF = c => f === "All" || c.deck === f;
+  const due = deck.filter(c => inF(c) && srs[c.id] && srs[c.id].d <= nowT).length;
+  const learned = deck.filter(c => inF(c) && srs[c.id]).length;
+  const nn = P().srsNew; const usedNew = nn.date === today() ? nn.count : 0;
+  const fresh = Math.min(NEW_PER_DAY - usedNew, deck.filter(c => inF(c) && !srs[c.id]).length);
+  return {due, learned, fresh: Math.max(0, fresh), total: deck.filter(inF).length};
+}
+function buildQueue(){
+  const deck = buildDeck(), srs = P().srs, nowT = Date.now(), f = CARDS.filter;
+  const inF = c => f === "All" || c.deck === f;
+  const due = deck.filter(c => inF(c) && srs[c.id] && srs[c.id].d <= nowT).sort((a, b) => srs[a.id].d - srs[b.id].d);
+  const c = srsCounts();
+  const fresh = deck.filter(x => inF(x) && !srs[x.id]).slice(0, c.fresh);
+  CARDS.deck = deck; CARDS.queue = due.concat(fresh); CARDS.cur = CARDS.queue.shift() || null; CARDS.flipped = false;
+}
+function gradeCard(g){
+  const c = CARDS.cur; if(!c) return;
+  const p = P(); const s = p.srs[c.id] || {r:0, i:0, e:2.5, l:0};
+  const isNew = !p.srs[c.id];
+  const nowT = Date.now(), DAY = 86400000;
+  if(g === 0){ s.r = 0; s.i = 0; s.e = Math.max(1.3, s.e - 0.2); s.l = (s.l || 0) + 1; s.d = nowT + 10*60000; CARDS.queue.push(c); }
+  else{
+    if(s.r === 0) s.i = g === 3 ? 4 : 1;
+    else if(s.r === 1) s.i = g === 1 ? 3 : g === 2 ? 4 : 6;
+    else s.i = Math.max(s.i + 1, Math.round(s.i * (g === 1 ? 1.2 : g === 2 ? s.e : s.e * 1.3)));
+    if(g === 1) s.e = Math.max(1.3, s.e - 0.15); if(g === 3) s.e += 0.15;
+    s.r++; s.d = nowT + s.i * DAY;
+  }
+  s.t = nowT; p.srs[c.id] = s;
+  if(isNew){ const nn = p.srsNew; if(nn.date !== today()){ p.srsNew = {date: today(), count: 0}; } p.srsNew.count++; }
+  save();
+  CARDS.cur = CARDS.queue.shift() || null; CARDS.flipped = false;
+  drawCards();
+}
+function intervalLabel(g){
+  const c = CARDS.cur; const s = P().srs[c.id] || {r:0, i:0, e:2.5};
+  if(g === 0) return "10 min";
+  let i; if(s.r === 0) i = g === 3 ? 4 : 1; else if(s.r === 1) i = g === 1 ? 3 : g === 2 ? 4 : 6; else i = Math.max(s.i + 1, Math.round(s.i * (g === 1 ? 1.2 : g === 2 ? s.e : s.e * 1.3)));
+  return i + (i === 1 ? " day" : " days");
+}
+V.cards = async () => {
+  await getContent(1); await getContent(2);
+  buildQueue();
+  return `<a href="#/learn">← Back</a><h1>Flashcards <span class="jp muted" style="font-size:22px">たんご カード</span></h1>
+  <p class="muted">Rate how well you remembered. Easy cards come back in days or weeks, hard ones come back soon. Ten minutes a day is enough.</p>
+  <div class="row" id="deckpick">${["All","Hiragana","Katakana","Vocabulary","Kanji"].map(d => `<button class="btn small ${CARDS.filter === d ? "" : "ghost"}" data-deck="${d}">${d}</button>`).join("")}</div>
+  <div id="cardarea"></div>`;
+};
+function drawCards(){
+  const el = $("#cardarea"); if(!el) return;
+  const c = srsCounts();
+  let h = `<p class="muted" style="margin:12px 0">${c.due} due · ${c.fresh} new today · ${c.learned} of ${c.total} cards started</p>`;
+  const cur = CARDS.cur;
+  if(!cur){ h += `<div class="flash"><h2>All done for now</h2><p class="muted">Come back tomorrow for your next review.</p></div>`; el.innerHTML = h; return; }
+  h += `<div class="flash"><div class="pill">${esc(cur.deck)}</div><div class="front" style="margin-top:10px">${esc(cur.front)}</div>
+   ${CARDS.flipped ? `<div class="back"><div class="rd">${esc(cur.reading)}</div><div style="font-size:19px;margin-top:6px">${esc(cur.meaning)}</div><div style="margin-top:8px">${sayBtn(cur.front)}</div></div>` : `<p class="muted" style="margin-top:18px">Say the reading and meaning in your head, then tap Show.</p>`}</div>`;
+  if(!CARDS.flipped) h += `<button class="btn" style="width:100%;margin-top:14px" data-action="flip">Show answer</button>`;
+  else h += `<div class="grade">${["Again","Hard","Good","Easy"].map((n, i) => `<button class="g${i}" data-grade="${i}">${n}<br><small style="font-weight:400">${intervalLabel(i)}</small></button>`).join("")}</div>`;
+  el.innerHTML = h;
+}
+
+// ------------------------------------------------------------ writing practice
+let WR = {set: "hira", ch: "あ", guide: true, strokes: 0, anim: null};
+const WSETS = {hira: "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん", kata: "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン", kanji: "一二三四五六七八九十百千万円日月火水木金土年時分人男女子父母友名上下中大小右左前行来見食飲話学生本語"};
+V.write = async () => {
+  await getContent(2);
+  return `<a href="#/learn">← Back</a><h1>Writing practice <span class="jp muted" style="font-size:22px">かきかた</span></h1>
+  <p class="muted">Watch the stroke order, then trace it with your finger or mouse. Correct stroke order makes your handwriting readable and helps you remember each character.</p>
+  <div class="row">${[["hira","Hiragana"],["kata","Katakana"],["kanji","Kanji"]].map(([k, n]) => `<button class="btn small ${WR.set === k ? "" : "ghost"}" data-wset="${k}">${n}</button>`).join("")}</div>
+  <div class="row" style="align-items:flex-start;gap:22px;margin-top:14px">
+   <div class="write-wrap" id="wbox"></div>
+   <div style="flex:1;min-width:220px">
+    <div class="jp" style="font-size:40px" id="wch"></div><div class="muted" id="winfo"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" data-action="wanim">▶ Show stroke order</button><button class="btn ghost" data-action="wclear">Clear</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost small" data-action="wguide">Hide / show guide</button><button class="btn ghost small" data-action="wsay">Listen</button><button class="btn green small" data-action="wnext">Next →</button></div>
+    <div id="wfb" style="margin-top:12px"></div>
+   </div>
+  </div>
+  <h3>Choose a character</h3><div class="char-pick" id="wpick"></div>`;
+};
+function drawWrite(){
+  const strokes = S.content[2].strokes[WR.ch] || [];
+  const w = P().written;
+  $("#wpick").innerHTML = [...WSETS[WR.set]].map(c => `<button class="${c === WR.ch ? "on" : ""} ${w[c] ? "done" : ""}" data-wch="${c}">${c}</button>`).join("");
+  $("#wch").textContent = WR.ch;
+  $("#winfo").textContent = `${strokes.length} stroke${strokes.length === 1 ? "" : "s"}` + (w[WR.ch] ? ` · practised ${w[WR.ch]}×` : "");
+  $("#wbox").innerHTML = `<svg viewBox="0 0 109 109" aria-hidden="true"><line class="guide-lines" x1="54.5" y1="0" x2="54.5" y2="109"/><line class="guide-lines" x1="0" y1="54.5" x2="109" y2="54.5"/>
+   <g id="wghost" style="display:${WR.guide ? "inline" : "none"}" fill="none" stroke="#e6ddd5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${strokes.map(d => `<path d="${d}"/>`).join("")}</g>
+   <g id="wanim" fill="none" stroke="#bc002d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></g><g id="wnums" font-size="8" fill="#8f0022"></g></svg><canvas id="wcan"></canvas>`;
+  $("#wfb").innerHTML = ""; WR.strokes = 0; setupCanvas();
+}
+function setupCanvas(){
+  const cv = $("#wcan"), box = $("#wbox"); const r = box.getBoundingClientRect(); const dpr = window.devicePixelRatio || 1;
+  cv.width = r.width * dpr; cv.height = r.height * dpr; const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
+  ctx.lineWidth = Math.max(6, r.width / 28); ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#1c1917";
+  let drawing = false, last = null;
+  const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  cv.onpointerdown = e => { drawing = true; last = pos(e); cv.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(last[0], last[1], ctx.lineWidth/2, 0, 7); ctx.fillStyle = "#1c1917"; ctx.fill(); };
+  cv.onpointermove = e => { if(!drawing) return; const p = pos(e); ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); last = p; };
+  cv.onpointerup = cv.onpointercancel = () => { if(!drawing) return; drawing = false; WR.strokes++; checkStrokes(); };
+}
+function checkStrokes(){
+  const need = (S.content[2].strokes[WR.ch] || []).length;
+  const fb = $("#wfb");
+  if(WR.strokes === need){
+    const p = P(); p.written[WR.ch] = (p.written[WR.ch] || 0) + 1; save();
+    fb.innerHTML = `<div class="feedback ok">${need} stroke${need === 1 ? "" : "s"}, well done. Compare your shape with the guide, then tap Next.</div>`;
+  } else if(WR.strokes > need){
+    fb.innerHTML = `<div class="feedback no">You've drawn ${WR.strokes} strokes, but this character has ${need}. Tap Clear and try again.</div>`;
+  } else fb.innerHTML = `<div class="muted">Stroke ${WR.strokes} of ${need}…</div>`;
+}
+function animateStrokes(){
+  const strokes = S.content[2].strokes[WR.ch] || []; const g = $("#wanim"), nums = $("#wnums"); if(!g) return;
+  clearTimeout(WR.anim); g.innerHTML = ""; nums.innerHTML = "";
+  let i = 0;
+  const next = () => {
+    if(i >= strokes.length) return;
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", strokes[i]); g.appendChild(p);
+    const len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = len; p.getBoundingClientRect();
+    p.style.transition = "stroke-dashoffset .6s ease-in-out"; p.style.strokeDashoffset = "0";
+    const st = p.getPointAtLength(0); const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("x", st.x - 6); t.setAttribute("y", st.y - 2); t.textContent = i + 1; nums.appendChild(t);
+    i++; WR.anim = setTimeout(next, 750);
+  };
+  next();
+}
+
+// ------------------------------------------------------------ dialogues
+let DG = null;
+V.talk = async (id) => {
+  const c = await getContent(2);
+  if(!id){
+    const p = P();
+    return `<a href="#/learn">← Back</a><h1>Dialogue partner <span class="jp muted" style="font-size:22px">かいわ</span></h1>
+    <p class="muted">Real situations. Read (or listen to) what the other person says, then choose the best reply. Wrong answers explain why.</p>
+    <div class="lesson-list">${c.dialogues.map(d => li(`#/talk/${d.id}`, d.jp[0], d.title, d.scene, p.dialogues[d.id] ? "done" : "")).join("")}</div>`;
+  }
+  const d = c.dialogues.find(x => x.id === id); if(!d) return notFound();
+  DG = {d, node: d.start, log: [], showEn: false};
+  return `<a href="#/talk">← All dialogues</a><h1>${esc(d.title)} <span class="jp muted" style="font-size:22px">${esc(d.jp)}</span></h1><p class="muted">${esc(d.scene)}</p>
+  <label class="row" style="gap:8px;font-size:15px"><input type="checkbox" id="dgen"> Show English translations</label><div class="chat" id="chat"></div><div id="dgopts"></div>`;
+};
+function bubble(who, jp, ro, en, me){
+  return `<div class="bubble ${me ? "me" : ""}"><div class="who">${esc(who)}</div><div class="row" style="flex-wrap:nowrap;gap:8px"><div class="j">${esc(jp)}</div>${!me && /[\u3040-\u30ff]/.test(jp) && !/^[(（]/.test(jp) ? sayBtn(jp) : ""}</div>${ro ? `<div class="r">${esc(ro)}</div>` : ""}<div class="en" style="display:${DG.showEn || me || /^\(/.test(en) ? "block" : "none"}">${esc(en)}</div></div>`;
+}
+function drawDialogue(){
+  const n = DG.d.nodes[DG.node];
+  const chat = $("#chat"); if(!chat) return;
+  chat.innerHTML = DG.log.join("") + bubble(n.who, n.jp, n.ro, n.en, false);
+  if(!n.opts.length){
+    const p = P(); p.dialogues[DG.d.id] = true; save(true);
+    $("#dgopts").innerHTML = `<div class="feedback ok"><b>Dialogue complete.</b></div><div class="row" style="margin-top:12px"><a class="btn ghost" href="#/talk">More dialogues</a><button class="btn" data-action="dgagain">Practise again</button></div>`;
+    return;
+  }
+  const opts = DG.shuf && DG.shuf.node === DG.node ? DG.shuf.list : shuffle(n.opts.map((o, i) => i));
+  DG.shuf = {node: DG.node, list: opts};
+  $("#dgopts").innerHTML = `<b>Your reply:</b><div class="opts" style="margin-top:8px">${opts.map(i => { const o = n.opts[i]; return `<button class="opt" data-dgopt="${i}"><span class="jp" style="font-size:19px">${esc(o.jp)}</span>${o.ro ? `<br><small class="muted"><i>${esc(o.ro)}</i></small>` : ""}${DG.showEn ? `<br><small>${esc(o.en)}</small>` : ""}</button>`; }).join("")}</div><div id="dgfb"></div>`;
+}
+function chooseDialogue(i, btn){
+  const n = DG.d.nodes[DG.node], o = n.opts[i];
+  if(!o.ok){ btn.classList.add("wrong", "shake"); $("#dgfb").innerHTML = `<div class="feedback no">${esc(o.fb)} Try another reply.</div>`; return; }
+  DG.log.push(bubble(n.who, n.jp, n.ro, n.en, false)); DG.log.push(bubble("You", o.jp, o.ro, o.en, true));
+  DG.node = o.next; DG.shuf = null;
+  drawDialogue();
+  const fb = document.createElement("div"); fb.className = "feedback ok"; fb.style.marginBottom = "10px"; fb.textContent = o.fb;
+  $("#dgopts").prepend(fb);
+}
+
+// ------------------------------------------------------------ certificate
+V.cert = async () => {
+  const p = P();
+  const req = CERT_QUIZZES.map(id => ({id, name: QUIZ_NAMES[id], ok: !!(p.quizzes[id] || {}).passed})).concat([{id: "q-mock", name: "JLPT N5-style practice test (60%+)", ok: ((p.quizzes["q-mock"] || {}).best || 0) >= 60}]);
+  const all = req.every(r => r.ok);
+  return `<a href="#/learn">← Back</a><h1>Your certificate <span class="jp muted" style="font-size:22px">しゅうりょうしょう</span></h1>
+  <div class="card"><b>Requirements (${req.filter(r=>r.ok).length} of ${req.length} done)</b>${bar(Math.round(100*req.filter(r=>r.ok).length/req.length))}
+  <ul class="check">${req.map(r => `<li class="${r.ok ? "ok" : ""}"><a href="#/quiz/${r.id}">${esc(r.name)}</a> <span class="muted">${r.ok ? "passed" : "not yet"}</span></li>`).join("")}</ul></div>
+  <div id="certbox">${all ? `<div class="form"><label for="cname">Your full name, exactly as it should appear</label><input id="cname" maxlength="80"></div><button class="btn" style="margin-top:12px" data-action="issue">Make my certificate</button><div id="certerr"></div>` : `<p class="muted">Pass every quiz above to unlock your certificate.</p>`}</div>`;
+};
+// No accounts, so the certificate is drawn on this device and kept in this browser. It carries no verification code.
+function loadCertIfIssued(){ try{ const d = JSON.parse(localStorage.getItem("nn_cert") || "null"); if(d) showCert(d); }catch(e){} }
+function showCert(d){
+  const box = $("#certbox"); if(!box) return;
+  box.innerHTML = `<p class="ok-msg" style="margin-top:0">Well done, ${esc(d.full_name)}. おめでとうございます。</p><canvas id="certcv" width="1600" height="1131" style="width:100%"></canvas>
+  <div class="row" style="margin-top:12px"><button class="btn" data-action="certdl">Download certificate (PNG)</button></div>`;
+  drawCert(d);
+}
+async function drawCert(d){
+  const cv = $("#certcv"); if(!cv) return; const x = cv.getContext("2d");
+  try{ await document.fonts.load('60px "NN Japanese"', "修了証日本語"); }catch(e){}
+  const JP = '"NN Japanese","Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif';
+  const W = 1600, H = 1131;
+  x.fillStyle = "#fffdf8"; x.fillRect(0, 0, W, H);
+  x.strokeStyle = "#bc002d"; x.lineWidth = 14; x.strokeRect(40, 40, W-80, H-80);
+  x.strokeStyle = "#b8860b"; x.lineWidth = 3; x.strokeRect(70, 70, W-140, H-140);
+  x.fillStyle = "#bc002d"; x.beginPath(); x.arc(W/2, 210, 62, 0, Math.PI*2); x.fill();
+  x.fillStyle = "#fff"; x.font = `bold 58px ${JP}`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("修", W/2, 212);
+  x.textBaseline = "alphabetic"; x.fillStyle = "#1c1917";
+  x.font = `bold 54px ${JP}`; x.fillText("修了証", W/2, 340);
+  x.font = "bold 44px Georgia, 'Times New Roman', serif"; x.fillText("Certificate of Completion", W/2, 410);
+  x.font = "28px Georgia, serif"; x.fillStyle = "#57504b"; x.fillText("This certifies that", W/2, 490);
+  x.fillStyle = "#1c1917"; let size = 78; x.font = `italic bold ${size}px Georgia, serif`;
+  while(x.measureText(d.full_name).width > W - 300 && size > 40){ size -= 4; x.font = `italic bold ${size}px Georgia, serif`; }
+  x.fillText(d.full_name, W/2, 590);
+  x.strokeStyle = "#b8860b"; x.lineWidth = 2; x.beginPath(); x.moveTo(400, 620); x.lineTo(W-400, 620); x.stroke();
+  x.font = "30px Georgia, serif"; x.fillStyle = "#57504b";
+  x.fillText("has successfully completed the Nihongo Naija Japanese course:", W/2, 690);
+  x.fillStyle = "#1c1917"; x.font = "bold 30px Georgia, serif";
+  x.fillText("Hiragana · Katakana · Pitch Accent · Survival Japanese · Business Japanese", W/2, 745);
+  x.font = `32px ${JP}`; x.fillStyle = "#bc002d"; x.fillText("日本語コース 修了", W/2, 805);
+  const dt = new Date(d.issued_at * 1000).toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"});
+  x.fillStyle = "#57504b"; x.font = "26px Georgia, serif"; x.textAlign = "center"; x.fillText("Date: " + dt, W/2, 930);
+  x.font = "18px Georgia, serif"; x.fillStyle = "#8a827c"; x.fillText("A certificate of course completion. This is not the official Japanese-Language Proficiency Test (JLPT).", W/2, 1015);
+}
+V.verify = async (code) => {
+  try{
+    const d = await api("/api/certificate/verify/" + encodeURIComponent(code));
+    return `<h1>Certificate check</h1><div class="card"><h2>This certificate is genuine</h2>
+    <p><b>${esc(d.full_name)}</b> completed the Nihongo Naija Japanese course on ${esc(new Date(d.issued_at*1000).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}))}.</p><p class="muted">Code: ${esc(code)}</p></div>`;
+  }catch(e){
+    return `<h1>Certificate check</h1><div class="card"><h2>We couldn't find this certificate</h2><p class="muted">Check the code and try again: ${esc(code)}</p></div>`;
+  }
+};
+
+// Old account links (log in, password reset) just open the lessons now.
+["login","register","forgot","reset","account"].forEach(k => V[k] = () => V.learn());
+
+// ------------------------------------------------------------ legal
+const LAST_UPDATED = "13 December 2026";
+const supportLink = () => S.config.support_email ? `<a href="mailto:${esc(S.config.support_email)}">${esc(S.config.support_email)}</a>` : "the email address shown at the bottom of this page";
+V.terms = () => `<div class="legal"><h1>Terms of Use</h1><p class="muted">Last updated: ${LAST_UPDATED}</p>
+<p>Welcome to Nihongo Naija, an online course that teaches Japanese to learners in Nigeria. By using the course, you agree to these terms. We've kept them short and clear.</p>
+<h2>1. What you get</h2><p>All levels (Foundation, Survival Japanese and Fluency Tools) are <b>completely free</b>. There are no payments or subscriptions.</p>
+<h2>2. No account needed</h2><p>You don't need an account. Your progress is saved in your own browser, so clearing your browser data or switching devices starts you from the beginning.</p>
+<h2>3. No payments</h2><p>The course is free and we do not take payments or collect payment details.</p>
+<h2>4. The certificate</h2><p>Our certificate is made on your own device when you pass every quiz. It records that you completed this course and has no verification code. It is <b>not</b> the official Japanese-Language Proficiency Test (JLPT) and is not issued by the Japanese government.</p>
+<h2>5. No promises about visas, jobs or scholarships</h2><p>We teach Japanese and share general information about scholarships, exams and work. We can't guarantee any visa, job, admission or scholarship. Always check official sources such as the Embassy of Japan.</p>
+<h2>6. Fair use of our lessons</h2><p>The lessons are for your personal learning. Please don't copy, resell or republish them.</p>
+<h2>7. If the course changes</h2><p>We may improve or update lessons over time.</p>
+<h2>8. Responsibility</h2><p>We work hard to keep the lessons accurate and the site running, but we can't promise it will never have errors or interruptions. Because the course is free, our responsibility to you is limited to what the law allows.</p>
+<h2>9. The law</h2><p>These terms are governed by the laws of the Federal Republic of Nigeria.</p>
+<h2>10. Contact</h2><p>Questions? Email us at ${supportLink()}.</p></div>`;
+V.privacy = () => `<div class="legal"><h1>Privacy Policy</h1><p class="muted">Last updated: ${LAST_UPDATED}</p>
+<p>Your privacy matters to us. This page explains what information we keep, why we keep it, and your choices. We follow the Nigeria Data Protection Act 2023.</p>
+<h2>What we collect</h2><p>Nothing about you. There are no accounts. Your progress (lessons finished, quiz scores, flashcard history) and the name on your certificate are stored only in your own browser and never sent to us.</p>
+<h2>Certificates issued before accounts were removed</h2><p>If you received a certificate code earlier, we keep the name and date on it so that anyone with the code can still check it.</p>
+<h2>Who we share it with</h2><p>Nobody. The site is hosted by trusted providers who see normal web traffic such as IP addresses. <b>We never sell information</b> and we don't use advertising trackers.</p>
+<h2>On your device</h2><p>Your browser keeps your progress. Clearing this site's data in your browser deletes it.</p>
+<h2>Older accounts</h2><p>If you created an account before accounts were removed, email us and we will delete it within 30 days.</p>
+<h2>Your rights</h2><p>You can ask us to show you the information we hold about you, correct it, or delete it. Just email us.</p>
+
+<h2>Keeping it safe</h2><p>We use secure connections and trusted providers, and we only collect what we need.</p>
+<h2>Changes</h2><p>If we make important changes to this policy, we'll update the date above.</p>
+<h2>Contact</h2><p>For any privacy question or request, email ${supportLink()}.</p></div>`;
+const notFound = () => `<h1>Page not found</h1><p><a href="#/">Go to the home page</a></p>`;
+
+// ------------------------------------------------------------ events
+document.addEventListener("click", async e => {
+  const t = e.target.closest("[data-say],[data-action],[data-opt],[data-deck],[data-grade],[data-wset],[data-wch],[data-dgopt]");
+  if(!t) return;
+  if(t.dataset.say !== undefined){ say(t.dataset.say); return; }
+  if(t.dataset.opt !== undefined){ answerQuiz(+t.dataset.opt); return; }
+  if(t.dataset.deck){ CARDS.filter = t.dataset.deck; document.querySelectorAll("[data-deck]").forEach(b => b.classList.toggle("ghost", b.dataset.deck !== CARDS.filter)); buildQueue(); drawCards(); return; }
+  if(t.dataset.grade !== undefined){ gradeCard(+t.dataset.grade); return; }
+  if(t.dataset.wset){ WR.set = t.dataset.wset; WR.ch = [...WSETS[WR.set]][0]; document.querySelectorAll("[data-wset]").forEach(b => b.classList.toggle("ghost", b.dataset.wset !== WR.set)); drawWrite(); return; }
+  if(t.dataset.wch){ WR.ch = t.dataset.wch; drawWrite(); return; }
+  if(t.dataset.dgopt !== undefined){ chooseDialogue(+t.dataset.dgopt, t); return; }
+  const a = t.dataset.action;
+  if(a === "complete"){ P().lessons[t.dataset.id] = true; save(); toast("Lesson marked as finished."); render(); }
+  else if(a === "nextq"){ QZ.i++; QZ.answered = false; $("#app").innerHTML = quizHTML(); window.scrollTo(0, 0); }
+  else if(a === "retry"){ render(); }
+  else if(a === "flip"){ CARDS.flipped = true; drawCards(); if(CARDS.cur) say(CARDS.cur.front, true); }
+  else if(a === "wanim") animateStrokes();
+  else if(a === "wclear") drawWrite();
+  else if(a === "wguide"){ WR.guide = !WR.guide; const g = $("#wghost"); if(g) g.style.display = WR.guide ? "inline" : "none"; }
+  else if(a === "wsay") say(WR.ch);
+  else if(a === "wnext"){ const arr = [...WSETS[WR.set]]; WR.ch = arr[(arr.indexOf(WR.ch) + 1) % arr.length]; drawWrite(); }
+  else if(a === "dgagain"){ render(); }
+  else if(a === "saynm"){ const k = $("#nmout").textContent; if(k && k !== "…") say(k); }
+  else if(a === "issue"){
+    const name = ($("#cname").value || "").trim(); if(name.length < 2){ $("#certerr").innerHTML = `<div class="err">Please type your full name.</div>`; return; }
+    const d = {full_name: name, issued_at: Math.floor(Date.now() / 1000)};
+    localStorage.setItem("nn_cert", JSON.stringify(d)); showCert(d);
+  }
+  else if(a === "certdl"){ const cv = $("#certcv"); const link = document.createElement("a"); link.download = "nihongo-naija-certificate.png"; link.href = cv.toDataURL("image/png"); link.click(); }
+});
+document.addEventListener("change", e => {
+  if(e.target.id === "dgen"){ DG.showEn = e.target.checked; drawDialogue(); }
+});
+document.addEventListener("input", e => { if(e.target.id === "nm") updateName(); });
+// ------------------------------------------------------------ router
+async function render(){
+  const parts = location.hash.replace(/^#\/?/, "").split("/");
+  const route = parts[0] || "home", arg = decodeURIComponent(parts.slice(1).join("/"));
+  renderNav();
+  const app = $("#app");
+  const fn = V[route];
+  if(!fn){ app.innerHTML = notFound(); return; }
+  if(["lesson","quiz","cards","write","talk","cert","verify"].includes(route)) app.innerHTML = `<div class="spinner"></div>`;
+  try{ app.innerHTML = await fn(arg); }
+  catch(e){ app.innerHTML = `<div class="card"><h2>We couldn't load this page</h2><p>${esc(e.message)}</p><button class="btn" onclick="render()">Try again</button></div>`; }
+  window.scrollTo(0, 0);
+  if(route === "cards") drawCards();
+  if(route === "write" && S.content[2]) drawWrite();
+  if(route === "talk" && arg && DG) drawDialogue();
+  if(route === "cert") loadCertIfIssued();
+  if(route === "name") updateName();
+  document.title = (route === "home" ? "" : ($("h1") ? $("h1").textContent.trim() + " · " : "")) + "Nihongo Naija · Learn Japanese the Nigerian way";
+}
+window.addEventListener("hashchange", render);
+
+(async function start(){
+  S.progress = mergeProgress(S.progress, {});
+  render();
+  api("/api/config").then(c => { S.config = c; const fe = $("#foot-email"); if(fe && c.support_email) fe.innerHTML = `<a href="mailto:${esc(c.support_email)}">${esc(c.support_email)}</a>`; if(["terms","privacy"].includes(location.hash.replace(/^#\/?/, "").split("/")[0])) render(); }).catch(() => {});
+})();
+</script>
+
+</body>
+</html>

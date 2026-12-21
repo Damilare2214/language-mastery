@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mandarin Mastery: free Mandarin lessons from Lagos</title>
+<meta name="description" content="Eleven free Mandarin lessons with audio. Start with the four tones, then learn greetings, numbers, family words and how to buy food at the market.">
+<meta name="theme-color" content="#f2ecde">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="intro.css">
+<style>
+:root{
+  --pad:clamp(20px,6vw,88px);
+  --bg:#f2ecde;--fg:#1b1713;--muted:#5e554b;--line:rgba(27,23,19,.16);--panel:rgba(242,236,222,.85);
+  --accent:#b02e22;--on-accent:#fff8ee;--accent2:#1b1713;--focus:#b02e22;
+  --r:2px;--seal-r:2px;--dw:600;
+  --display:"Cormorant Garamond","Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
+  --script:"Ma Shan Zheng","Kaiti SC","STKaiti","KaiTi","Songti SC","Noto Serif SC",serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --backdrop:#f2ecde;
+}
+h1{letter-spacing:-.01em;line-height:.95;max-width:11ch;font-size:clamp(2.8rem,7vw,6.6rem)}
+h2{font-size:clamp(2.1rem,5vw,4.4rem);max-width:16ch}
+.shade{display:none}
+.ink-on #stage{opacity:1}
+.noink #stage,.noink .paint,.noink .brushed{display:none}
+.top{background:linear-gradient(var(--bg) 35%,color-mix(in srgb,var(--bg) 0%,transparent))}
+.ink .ghost-word,.ink .reel .n{color:transparent;-webkit-text-stroke:0;text-shadow:none}
+.ghost-word{-webkit-text-stroke:0;color:color-mix(in srgb,var(--fg) 12%,transparent);font-weight:400;right:4vw;font-size:min(46vw,58vh)}
+.seal-slot{position:absolute;right:calc(4vw + min(46vw,58vh) * .02);top:calc(50% + min(46vw,58vh) * .36);width:clamp(42px,5vw,72px);aspect-ratio:1;pointer-events:none}
+.go{border-radius:2px;transition:filter .2s}
+.go:hover{transform:none;filter:brightness(1.1)}
+.note{margin-top:1.6rem;max-width:27rem;font:italic 500 1.15rem/1.45 var(--display);color:var(--muted)}
+@media (hover:none){.note .m{display:none}}
+@media (hover:hover){.note .t{display:none}}
+.say .big{display:flex;gap:clamp(.1em,1.2vw,.35em);color:var(--fg);font-weight:400;margin-top:clamp(6.5rem,22vh,12rem)}
+.tone{font:inherit;color:inherit;background:none;border:0;padding:0 .04em;cursor:pointer;line-height:1;border-radius:2px;transition:color .2s}
+.tone:hover{color:var(--accent)}
+.reel{margin-top:3.5rem}
+.reel .n{font-weight:400}
+.reel p{max-width:28rem}
+.why p{font-family:var(--display);font-weight:500;font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.28;max-width:40rem}
+.why p+p{margin-top:1.4rem;font-size:clamp(1.15rem,1.6vw,1.4rem);font-family:var(--body);line-height:1.6;color:var(--muted);max-width:34rem}
+.free h2{font-size:clamp(2.6rem,7vw,6.4rem);font-style:italic;font-weight:600;letter-spacing:-.02em;line-height:.95;color:var(--fg)}
+.noink .ghost-word{color:color-mix(in srgb,var(--fg) 10%,transparent)}
+@media (max-width:899px){
+  .ch:first-child{padding-bottom:calc(52vw + 6vh)}
+  .ghost-word{top:auto;bottom:5vh;right:auto;left:var(--pad);transform:none;font-size:46vw;opacity:1}
+  .seal-slot{top:auto;right:auto;bottom:calc(5vh + 6vw);left:calc(var(--pad) + 48vw);width:44px}
+}
+.ways{display:flex;gap:20px}
+</style>
+</head>
+<body data-site="mandarin" data-app="app.html">
+<a class="skip" href="#start">Skip to content</a>
+<div class="backdrop" aria-hidden="true"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="index.html">Mandarin Mastery</a>
+  <span class="ways"><a class="enter" href="../#mandarin">Languages</a><a class="enter" href="app.html">Classroom</a></span>
+</header>
+
+<main id="start">
+  <section class="ch txt">
+    <span class="ghost-word" aria-hidden="true">学</span>
+    <span class="seal-slot" aria-hidden="true"></span>
+    <h1>Mandarin lessons for Nigerian ears</h1>
+    <p class="sub">Mandarin uses pitch to change the meaning of a word, as Yoruba, Igbo and Hausa do. So we start with the tones. There are eleven free lessons with every word read aloud, and by lesson 7 you can buy food at the market.</p>
+    <div><a class="go" href="app.html">Start lesson 1</a></div>
+    <p class="note paint"><span class="m">You can paint on this page: drag across the paper, or click to drop ink.</span><span class="t">You can tap the paper to drop ink.</span></p>
+  </section>
+
+  <section class="ch say txt">
+    <h2>Say “ma” five ways and you get five different words.</h2>
+    <div class="big" lang="zh">
+      <button class="tone" type="button" data-t="1" aria-label="mā, mother. Play">妈</button>
+      <button class="tone" type="button" data-t="2" aria-label="má, hemp. Play">麻</button>
+      <button class="tone" type="button" data-t="3" aria-label="mǎ, horse. Play">马</button>
+      <button class="tone" type="button" data-t="4" aria-label="mà, scold. Play">骂</button>
+      <button class="tone" type="button" data-t="5" aria-label="ma, question word. Play">吗</button>
+    </div>
+    <p class="gloss"><b>mā</b>mother &nbsp;&nbsp;&nbsp; <b>má</b>hemp &nbsp;&nbsp;&nbsp; <b>mǎ</b>horse &nbsp;&nbsp;&nbsp; <b>mà</b>to scold &nbsp;&nbsp;&nbsp; <b>ma</b>turns a sentence into a question</p>
+    <p class="note">Tap a character to hear it.<span class="brushed"> The brushed line above it traces how the pitch moves.</span></p>
+  </section>
+
+  <section class="ch path txt">
+    <h2>What the eleven lessons cover</h2>
+    <ol class="reel">
+      <li><span class="n" aria-hidden="true">一</span><div><h3>Foundation</h3><p>Lessons 1 to 3. The four tones, pinyin, and your first twenty characters.</p></div></li>
+      <li><span class="n" aria-hidden="true">二</span><div><h3>Survival Chinese</h3><p>Lessons 4 to 7. Greetings, numbers up to 100, family words, and buying food at the market.</p></div></li>
+      <li><span class="n" aria-hidden="true">三</span><div><h3>Fluency tools</h3><p>Lessons 8 to 11. A tone trainer, flashcards that bring old words back, a writing pad that shows stroke order, and practice conversations with Xiao Ming.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="ch why txt">
+    <p>Most English speakers find the tones the hardest part of Mandarin. If you grew up with Yoruba, Igbo or Hausa, you have been hearing pitch as meaning all your life.</p>
+    <p>The lessons build on that. Every word comes with pinyin and audio, so you can check your own pronunciation, and the flashcards bring a word back just before you would forget it.</p>
+  </section>
+
+  <section class="ch free txt">
+    <h2>Free, and you don't need an account</h2>
+    <p class="sub">Open the classroom and lesson 1 starts. Your progress is saved in this browser, so you can stop and pick up where you left off.</p>
+    <div><a class="go" href="app.html">Open the classroom</a></div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Mandarin Mastery, Lagos. Ink drawn with <a href="https://github.com/lemomo-ai/lemo-opuscar">Lemo-Opuscar</a>.</span>
+  <nav aria-label="Footer"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
+</footer>
+
+<script src="intro.js"></script>
+<script type="module">
+  import { mountInk, glyph, seal, tone, bars, sweep } from "./ink/scene.js";
+  const d = document, $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)];
+
+  // Tone buttons speak with the device's Chinese voice, when it has one.
+  const say = ch => { const s = window.speechSynthesis; if (!s) return; s.cancel(); const u = new SpeechSynthesisUtterance(ch); u.lang = "zh-CN"; u.rate = .8; u.voice = s.getVoices().find(v => /^zh(-|_)CN/i.test(v.lang)) || null; s.speak(u); };
+  $$(".tone").forEach(b => b.addEventListener("click", () => say(b.textContent)));
+
+  const secs = $$(".ch");
+  const ink = mountInk($("#stage"), { pan: () => scrollY * .8, sections: () => secs.map(s => s.offsetTop * .8), brush: true });
+  if (ink) {
+    d.fonts.load('200px "Ma Shan Zheng"', "学妈").catch(() => {}).then(() => {
+      ink.mark($(".ghost-word"), glyph("学"), { on: "load", delay: 300, dur: 1700 });
+      ink.mark($(".seal-slot"), seal("学"), { on: "load", delay: 2100, dur: 500 });
+      $$(".tone").forEach((b, i) => {
+        const m = ink.mark(b, tone(+b.dataset.t), { delay: i * 420, dur: 650 });
+        b.addEventListener("click", () => ink.play(m));
+      });
+      $$(".reel .n").forEach((n, i) => ink.mark(n, bars(i + 1), { dur: 700 + i * 250, margin: "0px 0px -45% 0px" }));
+      ink.mark($(".free h2"), sweep(), { dur: 900 });
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nihongo Naija: free Japanese lessons for Nigerians</title>
+<meta name="description" content="Free Japanese lessons for Nigerian learners: hiragana, katakana and pitch accent with audio, then everyday Japanese, flashcards, writing practice and a JLPT N5-style test.">
+<meta name="theme-color" content="#f1e7cf">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Yuji+Syuku&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="intro.css">
+<style>
+:root{
+  --pad:clamp(20px,6vw,88px);
+  --bg:#f1e7cf;--fg:#231f1c;--muted:#5f5a52;--line:rgba(35,31,28,.16);--panel:rgba(241,231,207,.85);
+  --accent:#b8412f;--on-accent:#fff8ee;--accent2:#1d3a66;--focus:#b8412f;
+  --r:2px;--seal-r:2px;--dw:700;
+  --display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;
+  --script:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+  --backdrop:#f1e7cf;
+}
+#stage{opacity:0;transition:opacity 1.2s ease}
+.print-on #stage{opacity:1}
+.shade{display:none}
+.top{background:linear-gradient(var(--bg) 35%,color-mix(in srgb,var(--bg) 0%,transparent))}
+h1{font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:1.02;max-width:12ch}
+h2{font-size:clamp(2rem,4.4vw,3.8rem);max-width:15ch;line-height:1.08}
+@media (min-width:900px){.ch,footer{padding-right:calc(min(88vh / 1.5, 46vw) + 10vw)}}
+.go{transition:filter .2s}.go:hover{transform:none;filter:brightness(1.1)}
+.note{margin-top:1.6rem;max-width:27rem;font-size:.98rem;color:var(--muted)}
+@media (hover:none){.note .m{display:none}}
+@media (hover:hover){.note .t{display:none}}
+.vowels{display:flex;flex-wrap:wrap;gap:clamp(14px,3vw,40px);margin:3rem 0 1.4rem}
+.vowel{background:none;border:0;padding:0;cursor:pointer;color:var(--fg);text-align:center;font:inherit}
+.vowel .k{display:block;font:700 clamp(3.4rem,8vw,6.4rem)/1 var(--display);transition:color .2s}
+.vowel .r{display:block;margin-top:.5rem;font-size:1rem;color:var(--muted)}
+.vowel:hover .k{color:var(--accent)}
+.say .gloss{max-width:34rem;line-height:1.7}
+.reel .n{color:var(--accent2);font-weight:700}
+.reel p{max-width:30rem}
+.why p{font-family:var(--display);font-weight:500;font-size:clamp(1.4rem,2.6vw,2.2rem);line-height:1.35;max-width:36rem}
+.why p+p{margin-top:1.4rem;font:1.1rem/1.6 var(--body);color:var(--muted);max-width:32rem}
+.free h2{color:var(--fg);font-size:clamp(2rem,4.4vw,3.8rem);letter-spacing:-.01em;line-height:1.08}
+.ways{display:flex;gap:20px}
+</style>
+</head>
+<body data-site="nihongo" data-app="app.html">
+<a class="skip" href="#start">Skip to content</a>
+<div class="backdrop" aria-hidden="true"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="index.html">Nihongo Naija</a>
+  <span class="ways"><a class="enter" href="../#japanese">Languages</a><a class="enter" href="app.html#/learn">Classroom</a></span>
+</header>
+
+<main id="start">
+  <section class="ch txt">
+    <h1>Japanese for Nigerian learners</h1>
+    <p class="sub">Japanese has five pure vowels, syllables that end in a vowel, and high and low pitch. Yoruba, Igbo and Hausa use all three, so you start ahead of most learners. Every lesson is free and every word has audio.</p>
+    <div><a class="go" href="app.html#/lesson/f1">Start lesson 1</a></div>
+    <p class="note">The print on this page is pulled one woodblock at a time as you scroll. <span class="m">Click it</span><span class="t">Tap it</span> to stamp a seal.</p>
+  </section>
+
+  <section class="ch say txt">
+    <h2>The five vowels are ones you already say.</h2>
+    <div class="vowels" lang="ja">
+      <button class="vowel" type="button" data-k="あ" aria-label="a, as in Ada. Play"><span class="k">あ</span><span class="r">a, Ada</span></button>
+      <button class="vowel" type="button" data-k="い" aria-label="i, as in Ifeoma. Play"><span class="k">い</span><span class="r">i, Ifeoma</span></button>
+      <button class="vowel" type="button" data-k="う" aria-label="u, as in Uche. Play"><span class="k">う</span><span class="r">u, Uche</span></button>
+      <button class="vowel" type="button" data-k="え" aria-label="e, as in Emeka. Play"><span class="k">え</span><span class="r">e, Emeka</span></button>
+      <button class="vowel" type="button" data-k="お" aria-label="o, as in Obi. Play"><span class="k">お</span><span class="r">o, Obi</span></button>
+    </div>
+    <p class="note">Tap a vowel to hear it. Each one is stamped onto the print as a seal.</p>
+  </section>
+
+  <section class="ch path txt">
+    <h2>What the course covers</h2>
+    <ol class="reel">
+      <li><span class="n" aria-hidden="true">あ</span><div><h3>Foundation</h3><p>How Japanese works, all of hiragana and katakana with audio, pitch accent with graphs, and writing your own name.</p></div></li>
+      <li><span class="n" aria-hidden="true">ア</span><div><h3>Survival Japanese</h3><p>Eleven lessons: greetings, introductions, numbers and money, time, family, food, ordering, directions, shopping, daily verbs and your first fifty kanji.</p></div></li>
+      <li><span class="n" aria-hidden="true">字</span><div><h3>Fluency tools</h3><p>Flashcards that come back before you forget them, stroke-order writing, five dialogues from the konbini to a job interview, business Japanese, a JLPT N5-style test and the Road to Japan guide.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="ch why txt">
+    <p>People come for anime and manga, for the MEXT scholarship, or for work visas that ask for JLPT N4. Some want to read the katakana model names on a tokunbo car's auction sheet.</p>
+    <p>The nearest JLPT test centres to Nigeria are in Cotonou and Accra. The Road to Japan guide explains how to register.</p>
+  </section>
+
+  <section class="ch free txt">
+    <h2>Free, and you don't need an account</h2>
+    <p class="sub">Open the classroom and start. Your progress stays in this browser. Pass every quiz and you can make a certificate of completion for the course. It isn't the official JLPT.</p>
+    <div><a class="go" href="app.html#/learn">Open the classroom</a></div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Nihongo Naija. Print engine: <a href="https://github.com/lemomo-ai/lemo-opuscar">Lemo-Opuscar</a>.</span>
+  <nav aria-label="Footer"><a href="app.html#/terms">Terms</a><a href="app.html#/privacy">Privacy</a></nav>
+</footer>
+
+<script src="intro.js"></script>
+<script type="module">
+  import { mountPrint } from "./print/scene.js";
+  const d = document, max = () => Math.max(1, d.documentElement.scrollHeight - innerHeight);
+  const pr = mountPrint(d.getElementById("stage"), { progress: () => scrollY / max() });
+  let voice = null;
+  const pick = () => { voice = speechSynthesis.getVoices().find(v => /^ja/i.test(v.lang)) || null; };
+  if (window.speechSynthesis) { pick(); speechSynthesis.onvoiceschanged = pick; }
+  d.querySelectorAll(".vowel").forEach(b => b.addEventListener("click", () => {
+    if (window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(b.dataset.k); u.lang = "ja-JP"; u.voice = voice; u.rate = .8; speechSynthesis.speak(u); }
+    pr?.stamp(b.dataset.k);
+  }));
+  // Click the print (not text or links) to stamp a seal
+  addEventListener("click", e => {
+    if (!pr || e.target.closest("a,button,input,h1,h2,h3,p,li")) return;
+    pr.stamp("印", e.clientX, e.clientY);
+  });
+</script>
+</body>
+</html>

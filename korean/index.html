@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Korean Mastery: free Korean lessons for Nigerians</title>
+<meta name="description" content="Free Korean lessons for Nigerian learners: Hangul with audio, survival Korean, EPS-TOPIK vocabulary, flashcards, Hangul writing and dialogue practice.">
+<meta name="theme-color" content="#f3eee3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Nanum+Brush+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="intro.css">
+<style>
+:root{
+  --pad:clamp(20px,6vw,88px);
+  --bg:#f3eee3;--fg:#1b1713;--muted:#5e554b;--line:rgba(27,23,19,.16);--panel:rgba(243,238,227,.85);
+  --accent:#b02e22;--on-accent:#fff8ee;--accent2:#1f3f73;--focus:#b02e22;
+  --r:2px;--seal-r:2px;--dw:700;
+  --display:"Noto Serif KR","Nanum Myeongjo","Batang",Georgia,serif;
+  --script:"Nanum Brush Script","Noto Serif KR",serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+  --backdrop:#f3eee3;
+}
+h1{font-size:clamp(2.6rem,6.4vw,5.8rem);line-height:1.04;max-width:12ch;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4.4vw,3.6rem);max-width:16ch;line-height:1.1}
+.shade{display:none}
+.ink-on #stage{opacity:1}
+.noink #stage{display:none}
+.top{background:linear-gradient(var(--bg) 35%,color-mix(in srgb,var(--bg) 0%,transparent))}
+.ink .ghost-word,.ink .reel .n,.ink .block{color:transparent!important;-webkit-text-stroke:0;text-shadow:none}
+.ghost-word{-webkit-text-stroke:0;color:color-mix(in srgb,var(--fg) 12%,transparent);font-weight:400;right:5vw;font-size:min(42vw,56vh)}
+.seal-slot{position:absolute;right:5vw;top:calc(50% + min(42vw,56vh) * .34);width:clamp(42px,5vw,70px);aspect-ratio:1;pointer-events:none}
+.go{transition:filter .2s}.go:hover{transform:none;filter:brightness(1.1)}
+.note{margin-top:1.6rem;max-width:27rem;font-size:.98rem;color:var(--muted)}
+@media (hover:none){.note .m{display:none}}
+@media (hover:hover){.note .t{display:none}}
+.build{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,5vw,64px);align-items:center;margin-top:2.6rem}
+.block{font:clamp(7rem,18vw,13rem)/1 var(--script);color:var(--fg);min-width:1.1em;text-align:center}
+.jamo p{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .3rem}
+.jamo p:first-child{margin-top:0}
+.jamo .row{display:flex;flex-wrap:wrap;gap:6px 14px}
+.jamo button{font:500 clamp(1.6rem,3vw,2.2rem)/1.2 var(--display);background:none;border:0;padding:2px 4px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.jamo button:hover{color:var(--fg)}
+.jamo button[aria-pressed=true]{color:var(--fg);border-bottom-color:var(--accent)}
+.jamo .none{font:500 1rem/2.4 var(--body)}
+.spell{margin-top:1.2rem;font-size:1.05rem;color:var(--muted)}
+.spell b{color:var(--fg);font-weight:600}
+.reel .n{font-weight:400}
+.reel p{max-width:30rem}
+.why p{font-family:var(--display);font-weight:500;font-size:clamp(1.4rem,2.6vw,2.2rem);line-height:1.35;max-width:38rem}
+.why p+p{margin-top:1.4rem;font:1.1rem/1.6 var(--body);color:var(--muted);max-width:32rem}
+.free h2{color:var(--fg);font-size:clamp(2rem,4.4vw,3.6rem);letter-spacing:-.01em;line-height:1.1}
+@media (max-width:899px){
+  .ch:first-child{padding-bottom:calc(50vw + 6vh)}
+  .ghost-word{top:auto;bottom:5vh;right:auto;left:var(--pad);transform:none;font-size:44vw;opacity:1}
+  .seal-slot{top:auto;right:auto;bottom:calc(5vh + 6vw);left:calc(var(--pad) + 46vw);width:44px}
+  .build{grid-template-columns:1fr}
+}
+.ways{display:flex;gap:20px}
+</style>
+</head>
+<body data-site="korean" data-app="app.html">
+<a class="skip" href="#start">Skip to content</a>
+<div class="backdrop" aria-hidden="true"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="index.html">Korean Mastery</a>
+  <span class="ways"><a class="enter" href="../#korean">Languages</a><a class="enter" href="app.html">Classroom</a></span>
+</header>
+
+<main id="start">
+  <section class="ch txt">
+    <span class="ghost-word" aria-hidden="true">한</span>
+    <span class="seal-slot" aria-hidden="true"></span>
+    <h1>Korean lessons for Nigerian learners</h1>
+    <p class="sub">Hangul has 24 letters and was designed in the 1440s to be learned quickly. Most people can read it after an afternoon. From there the lessons cover survival Korean, EPS-TOPIK vocabulary and conversation, all free and with audio.</p>
+    <div><a class="go" href="app.html">Start with Hangul</a></div>
+    <p class="note"><span class="m">You can paint on this page: drag across the paper, or click to drop ink.</span><span class="t">You can tap the paper to drop ink.</span></p>
+  </section>
+
+  <section class="ch say txt">
+    <h2>Each syllable is a block of letters.</h2>
+    <div class="build">
+      <span class="block" id="block" lang="ko" aria-live="polite">한</span>
+      <div class="jamo">
+        <p>First consonant</p><div class="row" data-part="L"></div>
+        <p>Vowel</p><div class="row" data-part="V"></div>
+        <p>Final consonant</p><div class="row" data-part="T"></div>
+      </div>
+    </div>
+    <p class="spell" id="spell" aria-live="polite"></p>
+  </section>
+
+  <section class="ch path txt">
+    <h2>What the course covers</h2>
+    <ol class="reel">
+      <li><span class="n" aria-hidden="true">ㄱ</span><div><h3>Foundation</h3><p>Hangul letter by letter with audio, 25 everyday words, and a quiz.</p></div></li>
+      <li><span class="n" aria-hidden="true">ㄴ</span><div><h3>Survival Korean</h3><p>Both number systems (Sino-Korean for money and dates, native Korean for counting things and age), food and transport phrases, and a quiz.</p></div></li>
+      <li><span class="n" aria-hidden="true">ㄷ</span><div><h3>Fluency tools</h3><p>EPS-TOPIK workplace vocabulary, flashcards, a Hangul writing pad, dialogue practice and a certificate of completion.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="ch why txt">
+    <p>Korea hires foreign workers through EPS-TOPIK and funds degrees through the Global Korea Scholarship. Daewoo, Samsung and LG all work in Nigeria.</p>
+    <p>Or you want to follow a K-drama, honorifics and all, without waiting for the subtitles.</p>
+  </section>
+
+  <section class="ch free txt">
+    <h2>Free, and you don't need an account</h2>
+    <p class="sub">Open the classroom and start. Your progress stays in this browser. The certificate records that you finished this course; it isn't a TOPIK result.</p>
+    <div><a class="go" href="app.html">Open the classroom</a></div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Korean Mastery Nigeria. Ink engine: <a href="https://github.com/lemomo-ai/lemo-opuscar">Lemo-Opuscar</a>.</span>
+  <nav aria-label="Footer"><a href="app.html">Classroom</a></nav>
+</footer>
+
+<script src="intro.js"></script>
+<script type="module">
+  import { mountInk, glyph, seal, sweep } from "./ink/scene.js";
+  const d = document, $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)];
+  let voice = null;
+  const pick = () => { voice = speechSynthesis.getVoices().find(v => /^ko/i.test(v.lang)) || null; };
+  if (window.speechSynthesis) { pick(); speechSynthesis.onvoiceschanged = pick; }
+  const say = t => { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "ko-KR"; u.voice = voice; u.rate = .8; speechSynthesis.speak(u); };
+
+  // Syllable builder: Unicode composes Hangul as 0xAC00 + (L * 21 + V) * 28 + T
+  const PARTS = {
+    L: [["ㄱ", 0, "g"], ["ㄴ", 2, "n"], ["ㄷ", 3, "d"], ["ㅁ", 6, "m"], ["ㅂ", 7, "b"], ["ㅅ", 9, "s"], ["ㅇ", 11, "silent"], ["ㅎ", 18, "h"]],
+    V: [["ㅏ", 0, "a"], ["ㅓ", 4, "eo"], ["ㅗ", 8, "o"], ["ㅜ", 13, "u"], ["ㅡ", 18, "eu"], ["ㅣ", 20, "i"]],
+    T: [["", 0, "none"], ["ㄱ", 1, "k"], ["ㄴ", 4, "n"], ["ㄹ", 8, "l"], ["ㅁ", 16, "m"], ["ㅇ", 21, "ng"]],
+  };
+  const pickd = { L: 7, V: 0, T: 2 };   // ㅎ ㅏ ㄴ = 한
+  const compose = () => String.fromCharCode(0xAC00 + (PARTS.L[pickd.L][1] * 21 + PARTS.V[pickd.V][1]) * 28 + PARTS.T[pickd.T][1]);
+  let blockMark = null, ink = null;
+  function show(speak) {
+    const ch = compose(), [l, v, t] = ["L", "V", "T"].map(k => PARTS[k][pickd[k]]);
+    $("#block").textContent = ch;
+    $("#spell").innerHTML = `<b>${l[0]}</b> ${l[2]} + <b>${v[0]}</b> ${v[2]}${t[1] ? ` + <b>${t[0]}</b> ${t[2]}` : ""} = <b lang="ko">${ch}</b>`;
+    $$(".jamo button").forEach(b => b.setAttribute("aria-pressed", pickd[b.dataset.k] === +b.dataset.i));
+    // Korean web fonts arrive in unicode-range pieces: fetch this syllable's piece before painting it
+    if (blockMark) d.fonts.load('200px "Nanum Brush Script"', ch).catch(() => {}).then(() => { if (compose() === ch) { blockMark.paint = glyph(ch); ink.play(blockMark); } });
+    if (speak) say(ch);
+  }
+  for (const k of ["L", "V", "T"]) $(`[data-part=${k}]`).innerHTML = PARTS[k].map(([j, , r], i) => `<button type="button" data-k="${k}" data-i="${i}" ${j ? `lang="ko" aria-label="${j}, ${r}"` : `class="none"`}>${j || "none"}</button>`).join("");
+  $$(".jamo button").forEach(b => b.addEventListener("click", () => { pickd[b.dataset.k] = +b.dataset.i; show(true); }));
+  show(false);
+
+  const secs = $$(".ch");
+  ink = mountInk($("#stage"), { pan: () => scrollY * .8, sections: () => secs.map(s => s.offsetTop * .8), brush: true, paperCol: [.952, .935, .894] });
+  if (ink) {
+    d.fonts.load('200px "Nanum Brush Script"', "한글ㄱㄴㄷ" + compose()).catch(() => {}).then(() => {
+      ink.mark($(".ghost-word"), glyph("한"), { on: "load", delay: 300, dur: 1700 });
+      ink.mark($(".seal-slot"), seal("한"), { on: "load", delay: 2100, dur: 500 });
+      blockMark = ink.mark($("#block"), glyph(compose()), { dur: 900 });
+      $$(".reel .n").forEach((n, i) => ink.mark(n, glyph(n.textContent), { dur: 900, margin: "0px 0px -45% 0px" }));
+      ink.mark($(".free h2"), sweep(), { dur: 900 });
+    });
+  }
+</script>
+</body>
+</html>

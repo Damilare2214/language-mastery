@@ -1,0 +1,49 @@
+/* Woodblock-print theme: loads after the app's own CSS and restyles tokens and surfaces only.
+   Washi paper, sumi ink, Prussian blue, one beni red. No boxes, pills or rounded cards. */
+:root{--red:#b8412f;--red2:#963223;--prus:#1d3a66;--green:#1d3a66;--ink:#231f1c;--mute:#5f5a52;--line:rgba(35,31,28,.16);--bg:#f1e7cf;--card:transparent;--gold:#cf9f4a}
+body{background:var(--bg)}
+h1,h2,h3,.logo{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;font-weight:700;letter-spacing:0}
+h1{font-size:clamp(2rem,4.4vw,2.8rem);line-height:1.15}
+a{color:var(--prus)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+header.top{background:var(--bg);border-bottom:0}
+.logo{font-size:1.3rem;font-weight:800}
+nav.main a{border-radius:0;font-weight:500;color:var(--mute)}
+nav.main a:hover,nav.main a.on{background:none;color:var(--ink);box-shadow:inset 0 -2px var(--red)}
+.card{background:none;border:0;border-radius:0;padding:6px 0}
+.btn{border-radius:2px;font-weight:600}
+.btn.green{background:var(--prus)}.btn.green:hover{background:#13284a}
+.btn.ghost{background:none;border:1px solid var(--ink)}.btn.ghost:hover{background:rgba(35,31,28,.06)}
+.pill{background:none!important;padding:0;border-radius:0;color:var(--mute)!important;font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.progress{height:4px;background:rgba(35,31,28,.12);border-radius:0}
+.progress>div{background:var(--prus);border-radius:0}
+.li{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 2px}
+.li:hover{border-color:var(--ink)}.li:hover .t{color:var(--red)}
+.li .ic{background:none;border-radius:0;font-family:"Shippori Mincho",var(--jp);font-size:1.6rem;font-weight:700;color:var(--ink)}
+.li .ic.done{background:none;color:var(--prus)}
+table.t{background:none;border:0;border-radius:0}
+table.t th{background:none;color:var(--mute);border-bottom:1px solid var(--ink)}
+.tip{background:none;border:0;border-left:3px solid var(--red);border-radius:0;padding:2px 0 2px 14px}
+.ex li{background:none;border:0;border-left:3px solid var(--prus);border-radius:0;padding:4px 0 4px 14px}
+.say{width:auto;height:auto;border-radius:0;background:none;font-size:.85rem;font-weight:600;color:var(--prus);text-decoration:underline;text-underline-offset:3px;padding:2px 4px}
+.say:hover{background:none;color:var(--red)}
+.kana{background:none;border:0;border-radius:0}.kana:hover{border:0}.kana:hover .c{color:var(--red)}
+.pitch-card,.kj{background:none;border:0;border-radius:0;border-top:1px solid var(--line)}
+.opt{background:none;border:1px solid var(--line);border-radius:2px}
+.opt:hover{border-color:var(--ink)}
+.opt.correct{background:rgba(29,58,102,.08);border-color:var(--prus)}.opt.wrong{background:rgba(184,65,47,.08);border-color:var(--red)}
+.feedback{border-radius:0}.feedback.ok{background:none;border-left:3px solid var(--prus)}.feedback.no{background:none;border-left:3px solid var(--red)}
+.quiz-jp.long{background:none;border:0;border-radius:0;padding:0}
+.flash{background:#f8f1e0;border:0;border-radius:0;box-shadow:0 24px 40px -28px rgba(60,30,10,.45)}
+.grade button{border-radius:2px}.g0{background:var(--red)}.g1{background:#a4761f}.g2{background:#50703c}.g3{background:var(--prus)}
+.write-wrap{border:0;border-radius:0;background:#f8f1e0;box-shadow:0 24px 40px -28px rgba(60,30,10,.45)}
+.char-pick button{border-radius:0;background:none}
+.bubble{border-radius:0;background:none;border:0;border-left:3px solid var(--line)}
+.bubble.me{background:none;border:0;border-right:3px solid var(--prus);text-align:right}
+.form input{border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none}
+.form input:focus{outline:0;border-bottom:2px solid var(--red)}
+.toast,.waking{border-radius:0}.waking{background:var(--bg);border-color:var(--line)}
+.namebox{background:none;border:0;border-radius:0}
+footer{background:none;border-top:0}
+.check li.ok a{color:var(--prus);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
