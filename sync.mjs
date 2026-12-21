@@ -127,6 +127,19 @@ async function api(path, { body } = {}) {
   [' When you check a quiz or a writing exercise, your answers are sent to our server to be marked and are not stored.', ' Quizzes and writing exercises are marked on your own device.'],
 ]);
 
+// Visit counting: every course page loads count.js, and the privacy pages say so.
+const COUNTED = 'We count visits with Umami, which uses no cookies. It records the page, the time, the country and the kind of device, not who you are.';
+edit('mandarin/privacy.html', [['No Google Analytics or Facebook Pixel.', `No Google Analytics or Facebook Pixel. ${COUNTED}`]]);
+edit('korean/app.html', [
+  ['Your progress and the name you type on your certificate stay in your own browser.', `Your progress and the name you type on your certificate stay in your own browser. ${COUNTED}`],
+  ['<b>No payments, no trackers.</b>', '<b>No payments, no ads.</b>'],
+]);
+edit('japanese/app.html', [
+  ['are stored only in your own browser and never sent to us.', `are stored only in your own browser and never sent to us. ${COUNTED}`],
+  ['<p>Nobody. The site is hosted by trusted providers who', '<p>Nobody else. The site is hosted by trusted providers who'],
+]);
+edit('igbo/app.js', [['are never sent to us.', `are never sent to us. ${COUNTED}`]]);
+
 // Link previews: each course gets its own picture (art/share/<id>.jpg) and words when its address is shared.
 const SITE = 'https://damilare2214.github.io/language-mastery/';
 const PREVIEW = {
@@ -154,10 +167,11 @@ for (const [id, [name, line]] of Object.entries(PREVIEW)) {
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Language Mastery: free ${name} lessons">
 <meta name="twitter:card" content="summary_large_image">
+<script src="../count.js" defer></script>
 </head>`]]);
   }
 }
 
-const stray =readdirSync(HERE, { recursive: true }).map(f => f.replaceAll('\\', '/')).filter(f => /^[a-z]+\/(.*\/)?(\.|CHECKPOINT|sw\.js|netlify\.toml|_redirects|.*\.(py|db|md)$)/i.test(f));
+const stray = readdirSync(HERE, { recursive: true }).map(f => f.replaceAll('\\', '/')).filter(f => /^[a-z]+\/(.*\/)?(\.|CHECKPOINT|sw\.js|netlify\.toml|_redirects|.*\.(py|db|md)$)/i.test(f));
 if (stray.length) throw new Error('private or unwanted files were copied: ' + stray.slice(0, 5).join(', '));
 console.log(`synced 8 courses; Igbo: ${content.lessons.length} lessons, ${content.quizzes.length} quizzes`);

@@ -377,7 +377,7 @@ function pagePrivacy() {
     <h1>Privacy Policy</h1>
     <p class="updated">Last updated: 13 December 2026</p>
     <h2>What we collect</h2>
-    <p>Nothing about you. There are no accounts. Your progress, flashcard schedule and the name on your certificate stay in your own browser and are never sent to us. Quizzes and writing exercises are marked on your own device.</p>
+    <p>Nothing about you. There are no accounts. Your progress, flashcard schedule and the name on your certificate stay in your own browser and are never sent to us. We count visits with Umami, which uses no cookies. It records the page, the time, the country and the kind of device, not who you are. Quizzes and writing exercises are marked on your own device.</p>
     <h2>Who else sees your data</h2>
     <p>Our hosting providers see normal web traffic, such as IP addresses. Fonts load from Google Fonts. We do not use advertising trackers and we do not sell information.</p>
     <h2>Older accounts</h2>
