@@ -127,6 +127,37 @@ async function api(path, { body } = {}) {
   [' When you check a quiz or a writing exercise, your answers are sent to our server to be marked and are not stored.', ' Quizzes and writing exercises are marked on your own device.'],
 ]);
 
-const stray = readdirSync(HERE, { recursive: true }).map(f => f.replaceAll('\\', '/')).filter(f => /^[a-z]+\/(.*\/)?(\.|CHECKPOINT|sw\.js|netlify\.toml|_redirects|.*\.(py|db|md)$)/i.test(f));
+// Link previews: each course gets its own picture (art/share/<id>.jpg) and words when its address is shared.
+const SITE = 'https://damilare2214.github.io/language-mastery/';
+const PREVIEW = {
+  mandarin: ['Mandarin', 'Mandarin uses pitch to change what a word means, as Yoruba, Igbo and Hausa do.'],
+  korean: ['Korean', 'Hangul has 24 letters and was designed to be learned quickly. Most people can read it after an afternoon.'],
+  japanese: ['Japanese', 'Its five vowels are ones you already say, and its syllables end in a vowel the way Yoruba’s do.'],
+  igbo: ['Igbo', 'For everyone who understands more Igbo than they can speak.'],
+  portuguese: ['Portuguese', 'If you know Pidgin, you already speak a little: sabi, pikin and palava all came from Portuguese.'],
+  french: ['French', 'Benin, Niger, Chad and Cameroon all use it next door.'],
+  italian: ['Italian', 'Italian is spelled the way it sounds. Learn a handful of rules and you can read any word aloud.'],
+  spanish: ['Spanish', 'Five vowels, and every one is said. Hausa has the same five.'],
+};
+for (const [id, [name, line]] of Object.entries(PREVIEW)) {
+  if (!existsSync(join(HERE, `art/share/${id}.jpg`))) throw new Error(`missing art/share/${id}.jpg`);
+  for (const page of ['index.html', 'app.html']) {
+    const p = join(HERE, id, page), s = readFileSync(p, 'utf8').replace(/<meta (?:property="og:|name="twitter:)[^>]*>\r?\n?/g, '');
+    writeFileSync(p, s);
+    edit(`${id}/${page}`, [['</head>', `<meta property="og:type" content="website">
+<meta property="og:site_name" content="Language Mastery">
+<meta property="og:title" content="Learn ${name} free">
+<meta property="og:description" content="${line}">
+<meta property="og:url" content="${SITE}${id}/${page === 'index.html' ? '' : page}">
+<meta property="og:image" content="${SITE}art/share/${id}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Language Mastery: free ${name} lessons">
+<meta name="twitter:card" content="summary_large_image">
+</head>`]]);
+  }
+}
+
+const stray =readdirSync(HERE, { recursive: true }).map(f => f.replaceAll('\\', '/')).filter(f => /^[a-z]+\/(.*\/)?(\.|CHECKPOINT|sw\.js|netlify\.toml|_redirects|.*\.(py|db|md)$)/i.test(f));
 if (stray.length) throw new Error('private or unwanted files were copied: ' + stray.slice(0, 5).join(', '));
 console.log(`synced 8 courses; Igbo: ${content.lessons.length} lessons, ${content.quizzes.length} quizzes`);
