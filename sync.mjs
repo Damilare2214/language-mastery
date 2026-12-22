@@ -48,9 +48,8 @@ edit('mandarin/app.html', [
   ['<link rel="manifest" href="/manifest.json">\n'.replace('\n', ''), ''],
   ['<link rel="apple-touch-icon" href="/images/', '<link rel="apple-touch-icon" href="images/'],
   ['<link rel="icon" href="/images/', '<link rel="icon" href="images/'],
-  ["location.hostname.includes('netlify') ?", "!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname) ?"],
   ["if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));", ''],
-  ['<a href="#daily">Daily email</a>', `${up('mandarin')}\n  <a href="#daily">Daily email</a>`],
+  ['<span id="where" aria-live="polite"></span>', `<span id="where" aria-live="polite"></span>\n  ${up('mandarin')}`],
 ]);
 for (const f of ['terms', 'privacy']) {
   const p = join(HERE, `mandarin/${f}.html`);
