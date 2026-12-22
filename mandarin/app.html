@@ -172,7 +172,7 @@ footer a:hover{color:var(--ink)}
 
 <section class="daily" id="daily">
   <h2>Daily email</h2>
-  <p>One short lesson each day, at the time you pick. No account needed, and every email has an unsubscribe link.</p>
+  <p>One short lesson each day, at about the time you pick. No account needed, and every email has an unsubscribe link.</p>
   <form onsubmit="subscribe(event)">
     <label class="field"><span>Email</span><input id="d-email" type="email" required placeholder="you@example.com" autocomplete="email"></label>
     <label class="field" style="flex:0 1 140px"><span>Time (Lagos)</span><input id="d-time" type="time" value="08:00"></label>
@@ -446,7 +446,7 @@ async function subscribe(e){
   try {
     const r = await fetch(API_BASE + '/api/email/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('d-email').value.trim(), time: $('d-time').value, level: $('d-level').value }) });
     const j = await r.json();
-    if (j.success) { toast(`Subscribed. Your first lesson arrives at ${$('d-time').value}.`); $('d-email').value = ''; }
+    if (j.success) { toast(`Subscribed. Your lessons come at about ${$('d-time').value}, Lagos time.`); $('d-email').value = ''; }
     else toast(j.error || 'That didn’t work. Please try again.');
   } catch (err) { toast('Could not reach the server. Please try again.'); }
   finally { btn.disabled = false; }
